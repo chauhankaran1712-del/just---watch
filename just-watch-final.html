@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JUST WATCH — Discover your next favourite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<script>/* TMDB key yahan paste karo (single quotes ke andar) */window.JW_TMDB_KEY='PASTE_YOUR_TMDB_KEY_HERE';</script>
+<style>
+:root{--bg:#09080d;--bg2:#15121c;--ink:#f7f0e6;--mut:#a99fb0;--aq:#f2c46d;--pearl:#fff3d6;--gold:#ffc46b;
+--h:'Bebas Neue','Impact',sans-serif;--b:'DM Sans','Segoe UI',sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:radial-gradient(1200px 700px at 15% -10%,#5a1020 0,transparent 60%),radial-gradient(900px 600px at 100% 100%,#101a33 0,transparent 55%),var(--bg);color:var(--ink);font-family:var(--b);overflow-x:hidden}
+
+header,main,footer{position:relative;z-index:1}
+header{text-align:center;padding:44px 20px 12px}
+h1{font-family:var(--h);font-weight:800;font-size:clamp(2rem,5.5vw,3.6rem);letter-spacing:-.02em;line-height:1.05}
+header p{color:var(--mut);margin:12px auto 0;max-width:46ch;line-height:1.5}
+.bar{display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 16px 6px}
+.tabs{display:inline-flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);position:relative}
+.tabs button{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:700 .98rem var(--b);padding:11px 26px;border-radius:999px;cursor:pointer;transition:color .3s}
+.tabs button[aria-selected=true]{color:#1a1205}
+.pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:linear-gradient(180deg,#ffe7ae,var(--aq));box-shadow:0 6px 20px rgba(242,196,109,.35);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px}
+.chips button{font:500 .85rem var(--b);color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 15px;cursor:pointer;transition:.25s}
+.chips button:hover{background:rgba(242,196,109,.15)}
+.chips button.on{background:var(--pearl);color:#1a1205;border-color:transparent}
+.surprise{font:700 .95rem var(--b);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;color:#2b1700;background:linear-gradient(180deg,#ffe0a8,var(--gold));box-shadow:0 8px 24px rgba(255,196,107,.3);transition:transform .25s}
+.surprise:hover{transform:translateY(-2px) scale(1.03)}
+.hint{color:var(--mut);font-size:.88rem;text-align:center;margin:14px 0 4px}
+
+.ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(2,10,15,.7);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.show{opacity:1;pointer-events:auto}
+.card{width:min(440px,100%);border-radius:28px;padding:30px 28px 26px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4);transform:translateY(30px) scale(.85);transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.ov.show .card{transform:none}
+.card h2{font:800 1.7rem var(--h)}
+.card .meta{color:var(--mut);margin:6px 0 20px;font-size:.92rem}
+.where{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;background:rgba(242,196,109,.14);border:1px solid rgba(242,196,109,.5);font-weight:700;margin-bottom:6px}
+.where i{width:12px;height:12px;border-radius:50%;background:var(--pc)}
+.lab{color:var(--mut);font-size:.82rem;margin-bottom:8px}
+.go{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:16px;font:700 1rem var(--b);cursor:pointer;text-decoration:none;color:#1a1205;background:linear-gradient(180deg,#ffe7ae,var(--aq));box-shadow:0 10px 26px rgba(242,196,109,.35);transition:transform .2s}
+.go:hover{transform:translateY(-2px)}
+.sub{margin-top:14px;font-size:.84rem;color:var(--mut)}
+.sub button{background:none;border:0;color:var(--aq);font:inherit;cursor:pointer;text-decoration:underline}
+.bar2{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:14px;overflow:hidden}
+.bar2 span{display:block;height:100%;width:0;background:var(--aq)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 20px 36px}
+h1{background:linear-gradient(100deg,#fff 20%,var(--aq) 55%,#ff8a7a 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ind{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ind button{font:700 .95rem var(--b);color:var(--ink);padding:10px 20px;border-radius:18px;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(8px);transition:.3s}
+.ind button small{opacity:.6;margin-left:7px;font-weight:500}
+.ind button:hover{transform:translateY(-2px)}
+.ind button.on{background:linear-gradient(180deg,#fff0c9,var(--aq));color:#1a1205;box-shadow:0 8px 22px rgba(242,196,109,.35)}
+.more{margin-top:28px}
+
+.lists{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.lists button,.lt button{font:500 .85rem var(--b);color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.25s}
+.lists button.on,.lt button.on{background:var(--gold);color:#2b1700;border-color:transparent}
+.lists small{opacity:.7;margin-left:6px}
+.lt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(132px,15vw,190px),1fr));gap:24px 18px;padding:22px clamp(14px,4vw,56px) 80px;max-width:1400px;margin:0 auto;width:100%}
+html{scroll-behavior:smooth}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.beam{position:fixed;inset:0;pointer-events:none;z-index:0;background:conic-gradient(from 180deg at 50% -6%,transparent 158deg,rgba(255,232,180,.11) 180deg,transparent 202deg);animation:fk 5s ease-in-out infinite}
+@keyframes fk{50%{opacity:.55}}
+.strip{position:relative;z-index:1;height:30px;background:#120f16;overflow:hidden}
+.strip::before{content:"";position:absolute;left:-40px;right:-40px;top:8px;bottom:8px;background:repeating-linear-gradient(90deg,transparent 0 12px,rgba(247,240,230,.18) 12px 26px,transparent 26px 40px);border-radius:3px;animation:fs 1.6s linear infinite}
+@keyframes fs{to{transform:translateX(40px)}}
+.brand{display:flex;justify-content:center;align-items:center;font:400 1.5rem var(--h);letter-spacing:.14em;color:var(--aq);margin-bottom:10px}
+.brand span{display:inline-grid;place-items:center;width:30px;height:34px;margin-right:3px;background:linear-gradient(180deg,#ffe7ae,#d6a24a);color:#1a1205;border-radius:5px;letter-spacing:0}
+h1{font-weight:400;letter-spacing:.03em;font-size:clamp(2.4rem,7vw,4.6rem)}
+.card h2{font-weight:400;font-size:2.2rem;letter-spacing:.03em}
+#q{width:min(440px,92vw);padding:13px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:var(--ink);font:500 .95rem var(--b);outline:0;transition:border-color .3s,box-shadow .3s}
+#q:focus{border-color:var(--aq);box-shadow:0 0 0 4px rgba(242,196,109,.15)}
+.gh{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:12px;font:400 clamp(1.6rem,3vw,2.2rem) var(--h);letter-spacing:.08em;color:var(--aq)}
+.gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(242,196,109,.5),transparent)}
+.more{grid-column:1/-1;justify-self:center}
+.pc{position:relative;aspect-ratio:2/3;border:0;padding:0;background:none;border-radius:12px;cursor:pointer;text-align:left;color:inherit;transition:transform .35s cubic-bezier(.22,1,.36,1);animation:pin .6s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*24ms)}
+@keyframes pin{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.pf{position:absolute;inset:0;border-radius:12px;overflow:hidden;display:block;background:radial-gradient(120% 70% at 50% 0,rgba(242,196,109,.2),transparent 60%),linear-gradient(170deg,#2b2531,#15121b 55%,#0b0a0f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 10px 24px rgba(0,0,0,.5);transition:box-shadow .35s}
+.pf::before{content:"";position:absolute;inset:8px;border:1px solid rgba(242,196,109,.35);border-radius:7px}
+.bg{position:absolute;left:0;right:0;top:20%;text-align:center;font:400 clamp(3.6rem,8vw,5.8rem)/1 var(--h);color:rgba(242,196,109,.16)}
+.tp{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;font-size:.62rem;color:rgba(247,240,230,.7)}
+.tp em{font-style:normal;letter-spacing:.06em}
+.bt{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 15px;display:flex;flex-direction:column;gap:3px;background:linear-gradient(transparent,rgba(5,4,8,.92) 45%)}
+.bt b{font:400 clamp(1.15rem,2.3vw,1.5rem)/1.02 var(--h);letter-spacing:.02em;color:var(--ink);text-wrap:balance}
+.bt small{font-size:.72rem;color:var(--mut)}
+.bt u{text-decoration:none;font-size:.68rem;font-weight:700;color:var(--aq)}
+.sh{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.26),transparent 45%);opacity:0;transition:opacity .35s}
+.pc:hover,.pc:focus-visible{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px) scale(1.05);z-index:3;will-change:transform;outline:0}
+.pc:hover .sh,.pc:focus-visible .sh{opacity:1}
+.pc:hover .pf,.pc:focus-visible .pf{box-shadow:inset 0 0 0 1px rgba(242,196,109,.5),0 24px 40px rgba(0,0,0,.65),0 0 32px rgba(242,196,109,.16)}
+.pc.sel{animation:selp .26s ease}
+@keyframes selp{50%{transform:scale(.95)}}
+.pf{background:radial-gradient(120% 70% at 50% 0,color-mix(in srgb,var(--pb) 30%,transparent),transparent 62%),linear-gradient(170deg,var(--pa),#08070b 88%)}
+.pf::before{z-index:2;pointer-events:none}
+.pf svg{position:absolute;inset:0;width:100%;height:100%}
+.fb{fill:var(--pb)}.fc{fill:var(--pc)}.fa{fill:rgba(0,0,0,.55)}.sc{stroke:var(--pc);fill:none}.sa{stroke:rgba(0,0,0,.6);stroke-width:4;fill:none;stroke-linecap:round}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.ph.on{opacity:1}
+.tp{text-shadow:0 1px 6px #000}
+#intro{position:fixed;inset:0;z-index:100;background:#030204;display:grid;place-items:center;cursor:pointer;overflow:hidden;animation:ifade .8s 3.5s forwards}
+@keyframes ifade{to{opacity:0;visibility:hidden}}
+#intro .vg{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(242,196,109,.12),transparent 70%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.85))}
+.lg{position:relative;display:flex;flex-direction:column;align-items:center}
+.mk{width:clamp(110px,22vw,150px);height:auto;filter:drop-shadow(0 0 24px rgba(242,196,109,.45));animation:izoom 1s 2.5s cubic-bezier(.7,0,1,.5) forwards}
+@keyframes izoom{to{transform:scale(34);opacity:0}}
+.p{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:ibar .7s cubic-bezier(.2,.8,.2,1) forwards}
+.p2{animation-delay:.2s}
+.p3{transform-origin:0 50%;transform:scaleX(0);animation:ibx .5s .75s cubic-bezier(.2,.8,.2,1) forwards}
+.fd{opacity:0;animation:fo .3s 1.2s forwards}
+.sw{animation:swp 1s 1.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes ibar{to{transform:scaleY(1)}}
+@keyframes ibx{to{transform:scaleX(1)}}
+@keyframes fo{to{opacity:1}}
+@keyframes swp{from{transform:translateX(0) skewX(-20deg)}to{transform:translateX(430px) skewX(-20deg)}}
+.wm{margin-top:20px;font:400 1.6rem var(--h);color:#f2d9a0;letter-spacing:.7em;margin-right:-.7em;opacity:0;animation:wmi 1.2s 1.5s cubic-bezier(.2,.8,.2,1) forwards,wmo .4s 2.5s forwards}
+@keyframes wmi{from{opacity:0;letter-spacing:1.6em}to{opacity:1;letter-spacing:.7em}}
+@keyframes wmo{to{opacity:0}}
+.flare{position:absolute;left:0;right:0;top:calc(50% - 40px);height:2px;background:linear-gradient(90deg,transparent,#8fd3ff 30%,#fff 50%,#ffd48a 70%,transparent);filter:blur(1px);transform:scaleX(0);opacity:0;animation:fl 1s 1.3s ease-out forwards}
+@keyframes fl{40%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.2)}}
+.fx{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,236,190,.75),transparent 55%);opacity:0;animation:fxa 1s 2.5s ease-out forwards}
+@keyframes fxa{30%{opacity:.9}100%{opacity:0}}
+.sk{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));font:500 .78rem var(--b);color:rgba(255,255,255,.5);opacity:0;animation:fo .4s 1s forwards}
+.thr{position:absolute;inset:0;pointer-events:none}
+.thr i{position:absolute;left:50%;bottom:-12%;width:var(--w,7px);height:125%;margin-left:-3px;transform-origin:50% 100%;background:linear-gradient(to top,transparent,hsl(var(--h) 100% 58%) 40%,hsl(var(--h) 100% 75%) 70%,transparent);filter:blur(1.5px);mix-blend-mode:screen;opacity:0;transform:rotate(var(--a)) scaleY(0);animation:thr 1.5s var(--d) cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes thr{25%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a)*1.35)) scaleY(1.15)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* JUST WATCH — cinematic premium redesign */
+:root{--bg:#080d18;--bg2:#101a2b;--ink:#f4f6fb;--mut:#9ca9bd;--aq:#d9b77e;--pearl:#f7e8ca;--gold:#e8c58b;--h:'Manrope','Segoe UI',sans-serif;--b:'DM Sans','Segoe UI',sans-serif;color-scheme:dark}
+html{scroll-behavior:smooth;background:#080d18}
+body{min-height:100vh;background:radial-gradient(ellipse 70% 55% at 50% -14%,rgba(51,82,126,.42),transparent 70%),radial-gradient(ellipse 48% 48% at 0% 55%,rgba(75,34,62,.23),transparent 72%),radial-gradient(ellipse 48% 48% at 100% 88%,rgba(23,79,87,.2),transparent 72%),linear-gradient(145deg,#080d18 0%,#0c1422 48%,#090e19 100%);color:var(--ink);font-family:var(--b)}
+body:before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 30% 30%,rgba(82,120,169,.12),transparent 35%),radial-gradient(ellipse at 75% 65%,rgba(151,91,111,.10),transparent 34%);filter:blur(60px);animation:ambientDrift 22s ease-in-out infinite alternate}
+@keyframes ambientDrift{to{transform:translate3d(3%, -2%,0) scale(1.06)}}
+body:after{opacity:.025;z-index:0}
+.beam{opacity:.22;background:conic-gradient(from 180deg at 50% -6%,transparent 165deg,rgba(190,215,255,.08) 180deg,transparent 195deg);animation:beamBreath 12s ease-in-out infinite alternate}
+@keyframes beamBreath{to{opacity:.55;transform:scale(1.04)}}
+.strip{height:3px;background:linear-gradient(90deg,transparent,#b99a70,#e6d3b3,#708eac,transparent);opacity:.65}
+.strip:before{display:none}
+header{padding:54px 20px 10px}
+.brand{gap:12px;font:800 1rem var(--b);letter-spacing:.28em;color:#e7d4b5;margin-bottom:28px}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;margin:0;border-radius:12px;background:linear-gradient(145deg,#f0dfc1,#a88b62);color:#111a28;font:800 .78rem var(--b);letter-spacing:-.05em;box-shadow:0 8px 28px rgba(212,183,137,.2)}
+.eyebrow{font-size:.67rem;font-weight:700;letter-spacing:.24em;color:#bca681;margin-bottom:15px}
+h1{font:800 clamp(2.35rem,6.5vw,5.1rem)/1.04 var(--h);letter-spacing:-.065em;background:linear-gradient(100deg,#fff 10%,#d9e5f5 48%,#d9bd91 90%);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:950px;margin:auto}
+header p{max-width:560px;color:#a9b5c8;font-size:1rem;line-height:1.75;margin:18px auto 0}
+.bar{gap:18px;padding:32px 18px 8px}
+#q{width:min(650px,94vw);height:56px;padding:0 24px;border-radius:17px;border:1px solid rgba(190,211,239,.18);background:rgba(18,29,47,.68);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 16px 55px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.06);font-size:.98rem}
+#q::placeholder{color:#78879e}
+#q:focus{border-color:rgba(215,190,150,.65);box-shadow:0 0 0 4px rgba(215,190,150,.09),0 18px 60px rgba(0,0,0,.22)}
+.api-connect{width:min(650px,94vw);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid rgba(190,211,239,.13);border-radius:17px;background:rgba(16,27,44,.56);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-align:left}
+.api-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.api-copy b{font-size:.82rem;color:#e7edf7}.api-copy span{font-size:.72rem;line-height:1.4;color:#8998ae}
+.api-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}.api-actions input{width:175px;min-width:0;padding:9px 11px;border:1px solid rgba(190,211,239,.16);border-radius:10px;background:rgba(4,10,19,.5);color:var(--ink);outline:none;font:500 .75rem var(--b)}
+.api-actions button{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(135deg,#e8d5b5,#b9976a);color:#101827;font:700 .74rem var(--b);cursor:pointer;transition:transform .2s,filter .2s}.api-actions button:hover{transform:translateY(-1px);filter:brightness(1.08)}.api-actions .clear-api{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#c3ccda}
+.tabs{padding:5px;border-radius:14px;background:rgba(18,29,47,.68);border:1px solid rgba(190,211,239,.16);backdrop-filter:blur(18px)}
+.tabs button{padding:12px 28px;font-size:.88rem;color:#9ba9bc}.tabs button[aria-selected=true]{color:#111a28}
+.pill{border-radius:10px;background:linear-gradient(135deg,#f0dfc1,#b99b72);box-shadow:0 5px 24px rgba(190,157,109,.2);transition:transform .42s cubic-bezier(.2,.75,.2,1),width .42s cubic-bezier(.2,.75,.2,1)}
+.ind{gap:8px}.ind button,.chips button,.lists button,.lt button{border-radius:12px;background:rgba(19,31,50,.65);border:1px solid rgba(190,211,239,.13);color:#b6c1d1;backdrop-filter:blur(14px);transition:background .25s,border-color .25s,color .25s,transform .25s}
+.ind button{padding:10px 15px;font-size:.78rem}.ind button:hover,.chips button:hover,.lists button:hover,.lt button:hover{transform:translateY(-2px);border-color:rgba(218,193,153,.4);background:rgba(40,55,77,.8)}
+.ind button.on,.chips button.on,.lists button.on,.lt button.on{background:linear-gradient(135deg,#e9d8ba,#b99b72);color:#111a28;border-color:transparent;box-shadow:0 8px 22px rgba(185,155,112,.13)}
+.chips{max-width:900px}.chips button{padding:8px 14px;font-size:.77rem}
+.surprise{border-radius:13px;padding:13px 22px;background:linear-gradient(135deg,#e9d8ba,#b99b72);color:#111a28;box-shadow:0 9px 28px rgba(185,155,112,.18);font-size:.82rem;letter-spacing:.02em}.surprise:hover{transform:translateY(-2px)}
+.hint{color:#8e9db2;font-size:.82rem;margin:18px 0 2px;min-height:1.2em}
+#grid{max-width:1540px;grid-template-columns:repeat(auto-fill,minmax(clamp(145px,14vw,205px),1fr));gap:27px 20px;padding:28px clamp(16px,4vw,64px) 90px}
+.pc{border-radius:15px;animation:posterEnter .55s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(min(var(--i,0),18)*22ms)}
+@keyframes posterEnter{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+.pf{border-radius:15px;background:linear-gradient(145deg,#17283e,#101a2b 60%,#090f1a);box-shadow:inset 0 0 0 1px rgba(220,232,248,.12),0 16px 36px rgba(0,0,0,.36);transition:box-shadow .35s,filter .35s}
+.pf:before{display:none}.pc:hover .pf{box-shadow:inset 0 0 0 1px rgba(230,211,180,.45),0 28px 55px rgba(0,0,0,.48);filter:saturate(1.08)}
+.pc:hover,.pc:focus-visible{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-7px) scale(1.025)}
+.bt{padding:42px 14px 14px;background:linear-gradient(transparent,rgba(4,9,17,.95) 55%)}.bt b{font:800 clamp(.92rem,1.8vw,1.12rem)/1.15 var(--h);letter-spacing:-.025em}.bt small{font-size:.7rem;color:#b2bfd0}.bt u{color:#e0c69c;font-size:.65rem}
+.tp{font-size:.59rem;color:#edf2fa;text-shadow:0 1px 6px #000}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s ease;z-index:0}.ph.on{opacity:1}.pf>svg{transition:opacity .5s}.pf.has-poster>svg{opacity:0}
+.gh{font:800 1.35rem var(--h);letter-spacing:-.035em;color:#e3cba7;margin:20px 0 4px}.gh:after{background:linear-gradient(90deg,rgba(218,193,153,.42),transparent)}
+.more{grid-column:1/-1;justify-self:center;margin-top:22px}
+.ov{background:rgba(3,8,16,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.card{width:min(460px,100%);border-radius:24px;background:linear-gradient(145deg,rgba(27,42,63,.94),rgba(10,18,31,.96));border:1px solid rgba(205,221,242,.17);box-shadow:0 35px 100px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.08);transform:translateY(18px) scale(.98);transition:transform .38s cubic-bezier(.2,.75,.2,1)}
+.ov.show .card{transform:translateY(0) scale(1)}.card h2{font:800 1.55rem var(--h);letter-spacing:-.04em}.card .meta{color:#9eacc0}.where{background:rgba(212,184,142,.1);border:1px solid rgba(212,184,142,.3);color:#e5d2b2}.go{border-radius:13px;background:linear-gradient(135deg,#e9d8ba,#b99b72);color:#111a28;box-shadow:0 10px 28px rgba(185,155,112,.16)}.sub button{color:#e4c99f}
+footer{color:#718097;font-size:.75rem;line-height:1.7;max-width:800px;margin:auto}
+#intro{background:radial-gradient(ellipse at 50% 42%,#1c2c43 0%,#0b1422 42%,#060a12 100%);animation:none;transition:opacity .65s ease,visibility .65s ease}.intro-out{opacity:0!important;visibility:hidden!important;pointer-events:none}
+#intro .mk{width:clamp(100px,17vw,132px);filter:drop-shadow(0 12px 38px rgba(213,184,142,.18));animation:logoReveal 1.1s cubic-bezier(.2,.75,.2,1) both}.p{transform:scaleY(1);animation:none}.p3{transform:scaleX(1);animation:none}.fd,.sw,.flare,.fx,.thr,.sk{display:none!important}#intro .lg{min-width:min(92vw,900px);text-align:center}
+#intro .wm{font:900 clamp(2.8rem,10vw,7.8rem)/1 var(--h);letter-spacing:.12em;margin:0;color:#f0dfc1;opacity:1;text-shadow:0 12px 55px rgba(218,193,153,.2);animation:wordReveal .95s .12s both}
+@keyframes wordReveal{from{opacity:0;transform:translateY(18px) scale(.96);letter-spacing:.28em;filter:blur(9px)}to{opacity:1;transform:translateY(0) scale(1);letter-spacing:.12em;filter:blur(0)}}
+@keyframes logoReveal{from{opacity:0;transform:translateY(12px) scale(.94);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}@keyframes wordReveal{from{opacity:0;transform:translateY(8px);letter-spacing:.7em}to{opacity:1;transform:translateY(0);letter-spacing:.42em}}
+#intro .vg{background:radial-gradient(ellipse at center,rgba(155,185,220,.08),transparent 58%),linear-gradient(120deg,transparent 35%,rgba(255,255,255,.025) 50%,transparent 65%)}
+@media(max-width:700px){header{padding-top:38px}.api-connect{align-items:stretch;flex-direction:column}.api-actions{width:100%;flex-wrap:wrap}.api-actions input{flex:1;width:100%}.api-actions button{flex:0 0 auto}#grid{gap:17px 12px;padding-left:13px;padding-right:13px}.ind{gap:6px}.ind button{padding:9px 11px}.brand{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){body:before,.beam{animation:none!important}.pc{animation:none!important}}
+
+</style>
+<style>
+/* ===== Reelipse-style layer ===== */
+:root{--bg:#0b0a09;--aq:#f2b35a;--gold:#f2b35a;--pearl:#ffe9c4;--mut:#a79f95}
+html{background:#0b0a09}
+body{background:radial-gradient(900px 520px at 50% -8%,rgba(242,179,90,.13),transparent 65%),radial-gradient(700px 500px at 100% 40%,rgba(120,40,30,.12),transparent 60%),#0b0a09}
+body:before,.beam{opacity:.15}
+.rn{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:22px;padding:12px clamp(14px,4vw,48px);background:rgba(11,10,9,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.rn b{font:800 .95rem var(--b);letter-spacing:.24em;color:var(--pearl);margin-right:auto}
+.rn a{color:var(--mut);text-decoration:none;font:600 .8rem var(--b);transition:color .25s}.rn a:hover{color:#fff}
+.rn button{font:600 .76rem var(--b);color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.25s}.rn button:hover{border-color:var(--aq)}
+.rn kbd{opacity:.5;margin-left:8px;font:inherit}
+@media(max-width:760px){.rn a{display:none}}
+.rs{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:44px clamp(16px,4vw,48px) 6px}
+.rh{font:800 clamp(1.5rem,3vw,2.2rem)/1.1 var(--h);letter-spacing:-.04em;margin:0}
+.rsub{color:var(--mut);font-size:.9rem;margin:6px 0 20px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.75,.2,1),transform .8s cubic-bezier(.2,.75,.2,1)}.rv.in{opacity:1;transform:none}
+/* orbit */
+.ob{position:relative;height:clamp(300px,46vw,470px);perspective:1500px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;margin-top:10px}.ob:active{cursor:grabbing}
+.ob:before{content:"";position:absolute;left:50%;top:46%;width:min(60vw,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#000 38%,rgba(242,179,90,.5) 40%,rgba(242,179,90,.12) 52%,transparent 68%);filter:blur(2px);animation:ecl 6s ease-in-out infinite alternate}
+@keyframes ecl{to{transform:translate(-50%,-50%) scale(1.1);opacity:.75}}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.oc{position:absolute;width:var(--cw);aspect-ratio:2/3;left:calc(var(--cw)/-2);top:calc(var(--cw)*-.75);border-radius:12px;overflow:hidden;backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.14);background:linear-gradient(170deg,var(--pa),#08070b)}
+.oc{--cw:clamp(96px,13vw,150px)}
+.ob-ctl{display:flex;justify-content:center;gap:14px;align-items:center;color:var(--mut);font-size:.78rem;margin-top:6px}
+.ob-ctl button{font:600 .74rem var(--b);color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;cursor:pointer}
+.rp{position:absolute;inset:0;display:block;background:radial-gradient(120% 70% at 50% 0,color-mix(in srgb,var(--pb) 30%,transparent),transparent 62%),linear-gradient(170deg,var(--pa),#08070b 88%)}.rp svg{position:absolute;inset:0;width:100%;height:100%}
+/* trending showcase */
+.sp{display:grid;grid-template-columns:minmax(150px,300px) 1fr;gap:clamp(18px,4vw,48px);align-items:center;position:relative;padding:26px;border-radius:26px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(145deg,rgba(30,24,18,.8),rgba(10,9,8,.9));overflow:hidden}
+.sp-bg{position:absolute;inset:-20px;background-size:cover;background-position:center;opacity:.16;filter:blur(30px);transition:background-image .6s}
+.sp-poster{position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(242,179,90,.3);animation:spIn .7s cubic-bezier(.2,.75,.2,1)}
+@keyframes spIn{from{opacity:0;transform:translateX(-26px) scale(.95)}}
+.sp-info{position:relative;animation:spIn2 .7s cubic-bezier(.2,.75,.2,1)}@keyframes spIn2{from{opacity:0;transform:translateX(26px)}}
+.sp-no{font:800 clamp(3rem,9vw,6.5rem)/.9 var(--h);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(242,179,90,.7)}
+.sp-t{font:800 clamp(1.5rem,3.4vw,2.6rem)/1.05 var(--h);letter-spacing:-.045em;margin:8px 0}
+.sp-m{color:var(--mut);font-size:.88rem;margin-bottom:12px}.sp-o{color:rgba(247,240,230,.78);font-size:.92rem;line-height:1.6;max-width:60ch;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btn{font:700 .82rem var(--b);border:0;border-radius:12px;padding:12px 18px;cursor:pointer;margin-right:8px;background:linear-gradient(135deg,#ffe0a8,var(--aq));color:#1a1205;transition:transform .25s}.btn:hover{transform:translateY(-2px)}.btn.g{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
+.sp-pg{position:absolute;left:0;bottom:0;height:3px;background:var(--aq);width:0}.sp-pg.go{animation:pg 6s linear forwards}@keyframes pg{to{width:100%}}
+.th{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:none}.th::-webkit-scrollbar{display:none}
+.th button{position:relative;flex:0 0 74px;aspect-ratio:2/3;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;opacity:.55;transition:.3s;background:none}.th button:hover,.th button.on{opacity:1;transform:translateY(-5px);box-shadow:0 0 0 2px var(--aq)}
+.th i{position:absolute;left:6px;bottom:4px;z-index:2;font:800 .8rem var(--b);font-style:normal;text-shadow:0 1px 6px #000}
+@media(max-width:640px){.sp{grid-template-columns:1fr}.sp-poster{max-width:200px}}
+/* rows */
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.rc{flex:0 0 clamp(130px,15vw,176px);scroll-snap-align:start;border:0;background:none;padding:0;color:inherit;text-align:left;cursor:pointer;transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+.rc .rp{position:relative;display:block;aspect-ratio:2/3;border-radius:13px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .35s}
+.rc:hover{transform:translateY(-8px) scale(1.03)}.rc:hover .rp{box-shadow:0 26px 46px rgba(0,0,0,.6),0 0 0 1px rgba(242,179,90,.6)}
+.rc b{display:block;font:700 .86rem/1.2 var(--b);margin-top:10px}.rc small{color:var(--mut);font-size:.72rem}
+.rh-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.rh-row a{color:var(--aq);font:600 .8rem var(--b);text-decoration:none;white-space:nowrap}
+/* countdown */
+.cd{display:flex;gap:10px;margin:14px 0}.cd div{min-width:68px;text-align:center;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}.cd b{display:block;font:800 1.6rem var(--h)}.cd small{color:var(--mut);font-size:.66rem}
+.live{display:none}.live.on{display:block}
+/* moods + tools */
+.mood{display:flex;flex-wrap:wrap;gap:10px}.mood button{font:600 .86rem var(--b);color:var(--ink);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 20px;background:rgba(255,255,255,.04);cursor:pointer;transition:.3s}.mood button:hover{background:linear-gradient(135deg,#ffe0a8,var(--aq));color:#1a1205;transform:translateY(-3px) rotate(-1deg)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tl{position:relative;text-align:left;padding:24px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(150deg,rgba(40,30,20,.7),rgba(12,10,8,.9));color:inherit;cursor:pointer;overflow:hidden;transition:transform .35s,border-color .35s}.tl:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0),rgba(242,179,90,.22),transparent 55%);opacity:0;transition:opacity .3s}.tl:hover{transform:translateY(-6px);border-color:rgba(242,179,90,.5)}.tl:hover:before{opacity:1}
+.tl em{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.14em;color:#1a1205;background:var(--aq);border-radius:6px;padding:3px 7px}.tl h3{font:800 1.2rem var(--h);letter-spacing:-.03em;margin:12px 0 6px;position:relative}.tl p{color:var(--mut);font-size:.84rem;line-height:1.55;position:relative}
+/* faq */
+.fq details{border-bottom:1px solid rgba(255,255,255,.1);padding:16px 0}.fq summary{cursor:pointer;font:700 1rem var(--b);list-style:none;display:flex;justify-content:space-between}.fq summary:after{content:"+";color:var(--aq);font-size:1.4rem;transition:transform .3s}.fq details[open] summary:after{transform:rotate(45deg)}.fq p{color:var(--mut);line-height:1.7;margin-top:10px;font-size:.9rem;animation:spIn2 .4s}
+/* palette */
+#pal{position:fixed;inset:0;z-index:90;background:rgba(5,4,3,.75);backdrop-filter:blur(14px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}#pal.on{display:flex;animation:ifade0 .2s}@keyframes ifade0{from{opacity:0}}
+#pal>div{width:min(620px,92vw);border-radius:18px;background:#14110e;border:1px solid rgba(255,255,255,.14);overflow:hidden;box-shadow:0 40px 100px #000}
+#pal input{width:100%;border:0;outline:0;background:none;color:#fff;font:500 1.05rem var(--b);padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
+#pal li{list-style:none;padding:12px 22px;cursor:pointer;display:flex;justify-content:space-between;font-size:.9rem}#pal li.on,#pal li:hover{background:rgba(242,179,90,.14)}#pal li small{color:var(--mut)}#pal ul{margin:0;padding:6px 0;max-height:46vh;overflow:auto}
+#assistant-launch{background:linear-gradient(135deg,#ffe0a8,var(--aq))}
+</style>
+<style>
+/* ===== JUST WATCH signature scroll motion ===== */
+#sp-bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ffe0a8,#f2b35a,#ff8a5c);box-shadow:0 0 14px rgba(242,179,90,.6)}
+.rn{transition:padding .35s,background .35s,box-shadow .35s}.rn.sm{padding-top:7px;padding-bottom:7px;background:rgba(8,7,6,.92);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.lgo{display:inline-flex;align-items:center;gap:10px}.lgo i{position:relative;overflow:hidden;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;font:800 .72rem var(--b);font-style:normal;letter-spacing:0;color:#1a1205;background:linear-gradient(145deg,#ffe7ae,#d6a24a)}
+.lgo i:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:shine 4.5s 2.4s infinite}
+@keyframes shine{0%{left:-60%}30%,100%{left:140%}}
+.rn.sm .lgo i{width:26px;height:26px}
+header{will-change:transform,opacity}.ob{will-change:transform}
+h1 .w{display:inline-block;background:linear-gradient(100deg,#fff 10%,#d9e5f5 48%,#f2b35a 95%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wrise .9s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(1.9s + var(--w)*.09s)}
+@keyframes wrise{from{opacity:0;transform:translateY(60%) rotate(4deg);filter:blur(8px)}}
+.rv .rh{display:inline-block;position:relative;clip-path:inset(0 100% 0 0);transform:translateX(-28px);transition:clip-path .9s cubic-bezier(.2,.75,.2,1),transform .9s cubic-bezier(.2,.75,.2,1)}
+.rv.in .rh{clip-path:inset(0 -10% 0 0);transform:none}
+.rv .rh:after{content:"";display:block;height:3px;width:0;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,var(--aq),transparent);transition:width 1s .35s cubic-bezier(.2,.75,.2,1)}.rv.in .rh:after{width:64px}
+.rv:not(.in) .rc,.rv:not(.in) .tl,.rv:not(.in) .mood button,.rv:not(.in) .th button{opacity:0}
+.rv.in .rc,.rv.in .tl,.rv.in .mood button,.rv.in .th button{animation:pop .75s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(var(--s,0)*70ms)}
+@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.92) rotate(1.5deg)}}
+.rv.in .sp{animation:spReveal 1s cubic-bezier(.2,.75,.2,1) backwards}@keyframes spReveal{from{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px)}}
+</style>
+</head>
+<body>
+<div class="beam" aria-hidden="true"></div>
+<nav class="rn"><b class="lgo"><i>JW</i>JUST WATCH</b><a href="#trend">Trending</a><a href="#tv">TV</a><a href="#india">India</a><a href="#moods">Moods</a><a href="#browse">Browse</a><button id="keyb" title="TMDB key = live data + 4K posters">Live data</button><button id="srch">Ask anything…<kbd>/</kbd></button></nav>
+<div id="intro" aria-hidden="true"><div class="vg"></div><div class="flare"></div><div class="lg">
+
+<div class="wm">JUST WATCH</div></div><div class="fx"></div><span class="sk">Tap to skip</span></div>
+<header><div class="brand"><span class="brand-mark">JW</span>JUST WATCH</div>
+<div class="eyebrow">YOUR NEXT SCREEN OBSESSION STARTS HERE</div>
+<h1>Stories worth staying in for.</h1>
+<p>Find your next favourite film or series. No clutter, just great stories.</p>
+</header>
+<section class="rs"><div class="ob rv" id="ob"><div class="ring" id="ring"></div></div>
+<div class="ob-ctl"><span>Drag to spin the orbit</span><button id="obp">Pause motion</button></div></section>
+<section class="rs rv" id="trend"><h2 class="rh">Trending this week</h2><p class="rsub" id="trSub">Hand-picked favourites. Add a TMDB key (Live data) for what the world is watching right now.</p>
+<div class="sp" id="sp"><div class="sp-bg" id="spbg"></div><div class="sp-poster" id="spp"></div><div class="sp-info" id="spi"></div><div class="sp-pg" id="sppg"></div></div><div class="th" id="th"></div></section>
+<section class="rs rv live" id="cin"><h2 class="rh">In cinemas now</h2><p class="rsub">Playing in India this week.</p><div class="row" id="r-cin"></div></section>
+<section class="rs rv live" id="soon"><h2 class="rh">Coming soon</h2><p class="rsub" id="soonT">Premiere countdown</p><div class="cd" id="cd2"></div><div class="row" id="r-soon"></div></section>
+<section class="rs rv" id="tv"><div class="rh-row"><h2 class="rh">Trending TV shows</h2><a href="#browse" data-tab="series">All web series</a></div><p class="rsub">The series everyone is binging.</p><div class="row" id="r-tv"></div></section>
+<section class="rs rv" id="india"><div class="rh-row"><h2 class="rh">Trending in India</h2><a href="#browse" data-ind="Bollywood">Browse Bollywood</a></div><p class="rsub">Bollywood and South hits worth your evening.</p><div class="row" id="r-in"></div></section>
+<section class="rs rv" id="moods"><h2 class="rh">What are you in the mood for?</h2><p class="rsub">Browse by feeling instead of genre.</p><div class="mood" id="mood"></div></section>
+<section class="rs rv"><h2 class="rh">Can’t decide? We’ll decide.</h2><p class="rsub">Pick one tool and stop scrolling.</p><div class="tools">
+<button class="tl" id="t1"><em>PICK</em><h3>Pick For Me</h3><p>One random title from the whole catalogue. Zero scrolling.</p></button>
+<button class="tl" id="t2"><em>AI</em><h3>Assistant Director</h3><p>Tell it your mood in Hindi or English and get 5 picks.</p></button>
+<button class="tl" id="t3"><em>LISTS</em><h3>Your Watchlist</h3><p>Watch later, want to watch and watched, saved in your browser.</p></button></div></section>
+<section class="rs rv"><h2 class="rh">Absolute cinema</h2><p class="rsub">Award winners across films and series.</p><div class="row" id="r-aw"></div></section>
+<section class="rs"><h2 class="rh rv" id="browse">Browse everything</h2></section>
+<div class="bar">
+<input id="q" type="search" placeholder="Search movies, series, actors…" aria-label="Search titles" autocomplete="off">
+<div class="api-connect"><div class="api-copy"><b>Unlock the full catalogue</b><span id="apiStatus">OMDb key needed for live search, posters and IMDb scores. Use a fresh key.</span></div><div class="api-actions"><input id="apiKey" type="password" placeholder="Paste your OMDb API key" autocomplete="off" aria-label="OMDb API key"><button id="saveApi" type="button">Connect</button><button id="clearApi" type="button" class="clear-api">Clear</button></div></div>
+<div class="tabs" role="tablist"><span class="pill" id="pill"></span>
+<button role="tab" aria-selected="true" data-k="movies">Movies</button>
+<button role="tab" aria-selected="false" data-k="series">Web series</button></div>
+<div class="ind" id="ind"></div>
+<div class="lists" id="lists"></div>
+<div class="chips" id="chips"></div>
+<button class="surprise" id="sur">Surprise me</button>
+</div>
+<p class="hint" id="hint"></p>
+<main id="grid" aria-live="polite"></main>
+<section class="rs fq rv"><h2 class="rh">Frequently asked questions</h2>
+<details><summary>What is JUST WATCH?</summary><p>A guide to what to watch: films and web series across Bollywood, South, Hollywood and world cinema. Tap any poster and we take you to JustWatch to see where it streams.</p></details>
+<details><summary>Is it free?</summary><p>Yes. Your lists are stored privately in your own browser.</p></details>
+<details><summary>How do I get live trending and 4K posters?</summary><p>Click “Live data” and paste a free TMDB API key. Posters then load in full resolution and In cinemas, Coming soon and Trending go live.</p></details>
+<details><summary>Does it cover Indian titles?</summary><p>Yes. Bollywood, South Indian and regional series sit next to Hollywood and world cinema.</p></details></section>
+<div id="pal"><div><input id="pi" placeholder="Ask anything about any movie or show…" autocomplete="off"><ul id="pl"></ul></div></div>
+<footer>Streaming availability changes by region and over time. Check the platform before you commit.<br>Posters and live data via TMDB/OMDb. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ot">
+<div class="card">
+<h2 id="ot"></h2><div class="meta" id="om"></div>
+<div class="lab">Watch it on</div>
+<div class="where"><i id="od"></i><span id="op"></span></div>
+<div class="lt" id="lt"></div>
+<a class="go" id="og" target="_blank" rel="noopener noreferrer">Watch now</a>
+<div class="bar2"><span id="pr"></span></div>
+<div class="sub" id="os">Opening in <b id="cd">5</b>s. <button id="cx">Stay here</button></div>
+</div></div>
+
+<script>
+var P={Netflix:["#e50914","https://www.netflix.com/search?q="],"Prime Video":["#00a8e1","https://www.primevideo.com/search/?phrase="],JioHotstar:["#7b5cff","https://www.hotstar.com/in/explore?search_query="],SonyLIV:["#ffd23f","https://www.sonyliv.com/search?searchTerm="]};
+var D={movies:[
+["Inception","Sci-Fi","2010","Netflix"],["Interstellar","Sci-Fi","2014","Prime Video"],["3 Idiots","Comedy","2009","Netflix"],["Dangal","Drama","2016","Netflix"],
+["Parasite","Thriller","2019","Prime Video"],["Oppenheimer","Drama","2023","JioHotstar"],["Drishyam","Thriller","2015","Prime Video"],["Barfi!","Romance","2012","Netflix"],
+["Joker","Thriller","2019","Prime Video"],["Lagaan","Drama","2001","Netflix"],["Kantara","Action","2022","Prime Video"],["RRR","Action","2022","Netflix"],
+["Gully Boy","Drama","2019","Prime Video"],["Zindagi Na Milegi Dobara","Comedy","2011","Prime Video"],["Into the Spider-Verse","Animation","2018","Netflix"],["The Dark Knight","Action","2008","Netflix"]],
+series:[
+["Breaking Bad","Crime","2008","Netflix"],["Stranger Things","Sci-Fi","2016","Netflix"],["Money Heist","Thriller","2017","Netflix"],["Panchayat","Comedy","2020","Prime Video"],
+["Mirzapur","Crime","2018","Prime Video"],["Sacred Games","Thriller","2018","Netflix"],["The Family Man","Action","2019","Prime Video"],["Scam 1992","Drama","2020","SonyLIV"],
+["Game of Thrones","Fantasy","2011","JioHotstar"],["Delhi Crime","Crime","2019","Netflix"],["Kota Factory","Drama","2019","Netflix"],["Squid Game","Thriller","2021","Netflix"],
+["The Boys","Action","2019","Prime Video"],["Gullak","Comedy","2019","SonyLIV"],["Rocket Boys","Drama","2022","SonyLIV"],["Sherlock","Crime","2010","Netflix"]]};
+var tab="movies",genre="All",$=function(i){return document.getElementById(i)},items=[],timer;
+var ind="All",lim=60,total=0,IND={},OR=["Bollywood","South","Hollywood","World"];
+P.ZEE5=["#8230c6","https://www.zee5.com/search?q="];
+["3 Idiots","Dangal","Drishyam","Barfi!","Lagaan","Gully Boy","Zindagi Na Milegi Dobara","Panchayat","Mirzapur","Sacred Games","The Family Man","Scam 1992","Delhi Crime","Kota Factory","Gullak","Rocket Boys"].forEach(function(t){IND[t]="Bollywood"});
+["Kantara","RRR"].forEach(function(t){IND[t]="South"});
+var PL={N:"Netflix",P:"Prime Video",H:"JioHotstar",S:"SonyLIV",Z:"ZEE5"};
+var X={movies:{
+Bollywood:"Sholay,Action,1975,P;Dilwale Dulhania Le Jayenge,Romance,1995,P;Kabhi Khushi Kabhie Gham,Drama,2001,P;Dil Chahta Hai,Comedy,2001,P;Munna Bhai M.B.B.S.,Comedy,2003,N;Kal Ho Naa Ho,Romance,2003,N;Swades,Drama,2004,P;Rang De Basanti,Drama,2006,N;Dhoom 2,Action,2006,P;Jab We Met,Romance,2007,P;Chak De! India,Drama,2007,P;Taare Zameen Par,Drama,2007,H;Kahaani,Thriller,2012,P;Gangs of Wasseypur,Crime,2012,P;Queen,Comedy,2013,P;PK,Comedy,2014,N;Bajrangi Bhaijaan,Drama,2015,N;Andhadhun,Thriller,2018,N;Tumbbad,Horror,2018,P;Stree,Horror,2018,P;Badhaai Ho,Comedy,2018,P;Article 15,Crime,2019,Z;Uri,Action,2019,Z;Chhichhore,Comedy,2019,H;Pathaan,Action,2023,P;Jawan,Action,2023,N;Animal,Action,2023,N;12th Fail,Drama,2023,H;Laapataa Ladies,Comedy,2023,N;Stree 2,Horror,2024,P",
+South:"Magadheera,Fantasy,2009,P;Eega,Fantasy,2012,P;Premam,Romance,2015,H;Baahubali: The Beginning,Action,2015,N;Baahubali 2,Action,2017,N;Arjun Reddy,Romance,2017,P;KGF Chapter 1,Action,2018,P;Vada Chennai,Crime,2018,P;Ratsasan,Thriller,2018,N;96,Romance,2018,P;Kumbalangi Nights,Drama,2019,P;Lucifer,Action,2019,H;Asuran,Drama,2019,P;Super Deluxe,Drama,2019,P;Kaithi,Action,2019,Z;Soorarai Pottru,Drama,2020,P;Master,Action,2021,P;Pushpa: The Rise,Action,2021,P;Jai Bhim,Drama,2021,P;Sarpatta Parambarai,Drama,2021,P;Vikram,Action,2022,H;KGF Chapter 2,Action,2022,P;Sita Ramam,Romance,2022,P;Ponniyin Selvan: I,Drama,2022,P;Jailer,Action,2023,P;Leo,Action,2023,N;Salaar,Action,2023,N;Manjummel Boys,Thriller,2024,H;Hanu-Man,Fantasy,2024,Z;Kalki 2898 AD,Sci-Fi,2024,P;Pushpa 2,Action,2024,N",
+Hollywood:"The Godfather,Crime,1972,P;Back to the Future,Sci-Fi,1985,P;The Silence of the Lambs,Thriller,1991,P;Jurassic Park,Sci-Fi,1993,P;Schindler's List,Drama,1993,P;The Shawshank Redemption,Drama,1994,N;Pulp Fiction,Crime,1994,N;Forrest Gump,Drama,1994,N;The Lion King,Animation,1994,H;Toy Story,Animation,1995,H;Se7en,Thriller,1995,N;Titanic,Romance,1997,H;Fight Club,Drama,1999,P;The Matrix,Sci-Fi,1999,P;Gladiator,Action,2000,P;Finding Nemo,Animation,2003,H;The Prestige,Thriller,2006,P;Superbad,Comedy,2007,N;Avatar,Sci-Fi,2009,H;Up,Animation,2009,H;Shutter Island,Thriller,2010,P;The Social Network,Drama,2010,N;Django Unchained,Action,2012,N;The Conjuring,Horror,2013,N;John Wick,Action,2014,P;Whiplash,Drama,2014,P;The Grand Budapest Hotel,Comedy,2014,H;Mad Max: Fury Road,Action,2015,P;La La Land,Romance,2016,P;Get Out,Horror,2017,P;Coco,Animation,2017,H;Avengers: Endgame,Action,2019,H;Knives Out,Crime,2019,N;Dune,Sci-Fi,2021,P;Everything Everywhere All at Once,Sci-Fi,2022,P;Top Gun: Maverick,Action,2022,P;Barbie,Comedy,2023,P"},
+series:{
+Bollywood:"TVF Pitchers,Comedy,2015,Z;Criminal Justice,Crime,2019,H;Made in Heaven,Drama,2019,P;Special Ops,Thriller,2020,H;Asur,Thriller,2020,H;Paatal Lok,Crime,2020,P;Aarya,Crime,2020,H;Aspirants,Drama,2021,P;Farzi,Crime,2023,P;Heeramandi,Drama,2024,N",
+South:"Paava Kadhaigal,Drama,2020,N;Navarasa,Drama,2021,N;Suzhal: The Vortex,Crime,2022,P;Vadhandhi,Crime,2022,P;Modern Love Chennai,Romance,2022,P;Kerala Crime Files,Crime,2023,H;Dhootha,Thriller,2023,P",
+Hollywood:"The Office,Comedy,2005,P;Black Mirror,Sci-Fi,2011,N;Peaky Blinders,Crime,2013,N;Narcos,Crime,2015,N;Better Call Saul,Crime,2015,N;The Crown,Drama,2016,N;Dark,Sci-Fi,2017,N;Succession,Drama,2018,H;The Witcher,Fantasy,2019,N;Chernobyl,Drama,2019,H;Wednesday,Fantasy,2022,N;The Bear,Drama,2022,H;The Last of Us,Drama,2023,H"}};
+Object.keys(X).forEach(function(k){Object.keys(X[k]).forEach(function(n){X[k][n].split(";").forEach(function(s){var a=s.split(",");D[k].push([a[0],a[1],a[2],PL[a[3]]]);IND[a[0]]=n})})});
+var X2={movies:{
+Bollywood:`Devdas,Drama,2002,P;Hera Pheri,Comedy,2000,P;Golmaal,Comedy,2006,P;Bhool Bhulaiyaa,Comedy,2007,P;Wake Up Sid,Drama,2009,P;Rockstar,Romance,2011,N;Yeh Jawaani Hai Deewani,Romance,2013,N;Bhaag Milkha Bhaag,Biopic,2013,P;Mary Kom,Biopic,2014,P;Dil Dhadakne Do,Drama,2015,P;Piku,Comedy,2015,P;Tamasha,Romance,2015,P;Sultan,Drama,2016,P;Dear Zindagi,Drama,2016,N;Pink,Drama,2016,N;M.S. Dhoni: The Untold Story,Biopic,2016,P;Newton,Comedy,2017,P;Secret Superstar,Drama,2017,N;Tiger Zinda Hai,Action,2017,P;Raazi,Thriller,2018,P;Sanju,Biopic,2018,N;Padman,Drama,2018,P;War,Action,2019,P;Kabir Singh,Romance,2019,N;Shershaah,Biopic,2021,P;Sardar Udham,Biopic,2021,P;Gangubai Kathiawadi,Drama,2022,N;Drishyam 2,Thriller,2022,P;Brahmastra,Fantasy,2022,H;Dunki,Comedy,2023,N;Gadar 2,Action,2023,Z;OMG 2,Comedy,2023,N;Fighter,Action,2024,N;Crew,Comedy,2024,N;Munjya,Horror,2024,H`,
+South:`Athadu,Action,2005,P;Anniyan,Thriller,2005,P;Pokiri,Action,2006,P;Ghajini,Action,2008,P;Enthiran,Sci-Fi,2010,P;Ustad Hotel,Drama,2012,P;Kirik Party,Comedy,2016,P;Kabali,Action,2016,P;Mersal,Action,2017,P;Vikram Vedha,Crime,2017,P;Aruvi,Drama,2017,P;Mahanati,Drama,2018,P;Sarkar,Action,2018,P;Jersey,Drama,2019,P;Ala Vaikunthapurramuloo,Comedy,2020,H;Karnan,Drama,2021,P;Doctor,Comedy,2021,N;Joji,Thriller,2021,P;Minnal Murali,Fantasy,2021,N;Uppena,Romance,2021,H;Akhanda,Action,2021,H;Hridayam,Romance,2022,H;Love Today,Comedy,2022,N;Jana Gana Mana,Drama,2022,N;777 Charlie,Drama,2022,Z;Bheemla Nayak,Action,2022,H;Dasara,Action,2023,N;Hi Nanna,Drama,2023,N;Maamannan,Drama,2023,N;2018,Drama,2023,Z;Maharaja,Thriller,2024,N;Amaran,Drama,2024,N;Devara,Action,2024,N;Lucky Baskhar,Thriller,2024,N;Aavesham,Comedy,2024,P`,
+Hollywood:`The Godfather Part II,Crime,1974,P;Goodfellas,Crime,1990,P;Terminator 2,Sci-Fi,1991,P;Braveheart,Action,1995,P;Harry Potter and the Sorcerer's Stone,Fantasy,2001,P;Spider-Man 2,Action,2004,N;Casino Royale,Action,2006,P;The Departed,Crime,2006,P;WALL-E,Animation,2008,H;Slumdog Millionaire,Drama,2008,H;Inglourious Basterds,Action,2009,P;The Hangover,Comedy,2009,P;Black Swan,Thriller,2010,H;Toy Story 3,Animation,2010,H;The Avengers,Action,2012,H;Gravity,Sci-Fi,2013,P;The Wolf of Wall Street,Comedy,2013,P;Guardians of the Galaxy,Action,2014,H;Gone Girl,Thriller,2014,P;The Martian,Sci-Fi,2015,H;Inside Out,Animation,2015,H;Deadpool,Comedy,2016,H;Arrival,Sci-Fi,2016,P;Moonlight,Drama,2016,P;Dunkirk,Action,2017,P;Black Panther,Action,2018,H;A Quiet Place,Horror,2018,P;Hereditary,Horror,2018,P;Bohemian Rhapsody,Biopic,2018,H;1917,Drama,2019,P;Once Upon a Time in Hollywood,Comedy,2019,P;Soul,Animation,2020,H;Nomadland,Drama,2020,H;Spider-Man: No Way Home,Action,2021,P;The Batman,Action,2022,P;Avatar: The Way of Water,Sci-Fi,2022,H;Poor Things,Comedy,2023,H;Inside Out 2,Animation,2024,H;Deadpool & Wolverine,Action,2024,H`},
+series:{
+Bollywood:`Permanent Roommates,Comedy,2014,Z;Little Things,Romance,2016,N;Inside Edge,Drama,2017,P;Hostages,Thriller,2019,H;Mismatched,Romance,2020,N;Bandish Bandits,Drama,2020,P;Jamtara,Crime,2020,N;Undekhi,Crime,2020,S;Maharani,Drama,2021,S;Rana Naidu,Crime,2023,N;Kohrra,Crime,2023,N;Jubilee,Drama,2023,P;The Railway Men,Drama,2023,N;Class,Drama,2023,N`,
+South:`Parampara,Drama,2021,H;Vilangu,Crime,2022,Z;Auto Shankar,Crime,2022,Z`,
+Hollywood:`The Sopranos,Crime,1999,H;The Wire,Crime,2002,H;Lost,Drama,2004,H;Vikings,Action,2013,P;House of Cards,Drama,2013,N;Orange Is the New Black,Comedy,2013,N;Fleabag,Comedy,2016,P;Mindhunter,Crime,2017,N;Ozark,Crime,2017,N;The Marvelous Mrs. Maisel,Comedy,2017,P;Euphoria,Drama,2019,H;The Mandalorian,Sci-Fi,2019,H;Sex Education,Comedy,2019,N;Loki,Fantasy,2021,H;Arcane,Animation,2021,N;Lupin,Crime,2021,N;House of the Dragon,Fantasy,2022,H;Heartstopper,Romance,2022,N;Beef,Comedy,2023,N;One Piece,Action,2023,N;Shogun,Drama,2024,H;The Penguin,Crime,2024,H;Baby Reindeer,Drama,2024,N;Fallout,Sci-Fi,2024,P`}};
+Object.keys(X2).forEach(function(k){Object.keys(X2[k]).forEach(function(n){X2[k][n].split(';').forEach(function(s){var a=s.split(',');if(IND[a[0]])return;D[k].push([a[0],a[1],a[2],PL[a[3]]]);IND[a[0]]=n})})});
+var X3={movies:{
+Hollywood:`Wings*,War,1927,P;The Broadway Melody*,Musical,1929,P;Cimarron*,Western,1931,P;Grand Hotel*,Drama,1932,P;Cavalcade*,Drama,1933,P;It Happened One Night*,Comedy,1934,P;Mutiny on the Bounty*,Drama,1935,P;The Great Ziegfeld*,Musical,1936,P;The Life of Emile Zola*,Biopic,1937,P;You Can't Take It with You*,Comedy,1938,P;Gone with the Wind*,Romance,1939,P;Rebecca*,Thriller,1940,P;How Green Was My Valley*,Drama,1941,H;Casablanca*,Romance,1942,P;Mrs. Miniver*,Drama,1942,P;Going My Way*,Musical,1944,P;The Lost Weekend*,Drama,1945,P;The Best Years of Our Lives*,Drama,1946,P;Gentleman's Agreement*,Drama,1947,H;Hamlet*,Drama,1948,P;All the King's Men*,Drama,1949,P;All About Eve*,Drama,1950,H;An American in Paris*,Musical,1951,P;The Greatest Show on Earth*,Drama,1952,P;From Here to Eternity*,War,1953,P;On the Waterfront*,Crime,1954,P;Marty*,Romance,1955,P;Around the World in 80 Days*,Comedy,1956,P;The Bridge on the River Kwai*,War,1957,P;Gigi*,Musical,1958,P;Ben-Hur*,Drama,1959,P;The Apartment*,Comedy,1960,P;West Side Story*,Musical,1961,H;Lawrence of Arabia*,Drama,1962,P;Tom Jones*,Comedy,1963,P;My Fair Lady*,Musical,1964,P;The Sound of Music*,Musical,1965,H;A Man for All Seasons*,Drama,1966,P;In the Heat of the Night*,Crime,1967,P;Oliver!*,Musical,1968,P;Midnight Cowboy*,Drama,1969,P;Patton*,War,1970,H;The French Connection*,Crime,1971,H;The Sting*,Crime,1973,P;One Flew Over the Cuckoo's Nest*,Drama,1975,P;Rocky*,Drama,1976,P;Annie Hall*,Comedy,1977,P;The Deer Hunter*,War,1978,P;Kramer vs. Kramer*,Drama,1979,P;Ordinary People*,Drama,1980,P;Chariots of Fire*,Drama,1981,P;Gandhi*,Biopic,1982,P;Terms of Endearment*,Drama,1983,P;Amadeus*,Biopic,1984,P;Out of Africa*,Romance,1985,P;Platoon*,War,1986,P;The Last Emperor*,Biopic,1987,P;Rain Man*,Drama,1988,P;Driving Miss Daisy*,Drama,1989,P;Dances with Wolves*,Western,1990,P;Unforgiven*,Western,1992,P;The English Patient*,Romance,1996,P;Shakespeare in Love*,Romance,1998,P;American Beauty*,Drama,1999,P;A Beautiful Mind*,Biopic,2001,P;Chicago*,Musical,2002,P;The Lord of the Rings: The Return of the King*,Fantasy,2003,P;Million Dollar Baby*,Drama,2004,P;Crash*,Drama,2004,P;No Country for Old Men*,Thriller,2007,P;The Hurt Locker*,War,2008,P;The King's Speech*,Biopic,2010,P;The Artist*,Romance,2011,P;Argo*,Thriller,2012,P;12 Years a Slave*,Biopic,2013,P;Birdman*,Comedy,2014,P;Spotlight*,Drama,2015,P;The Shape of Water*,Fantasy,2017,H;Green Book*,Comedy,2018,P;CODA*,Drama,2021,P;Anora*,Comedy,2024,P;Lincoln*,Biopic,2012,H;The Revenant*,Drama,2015,H;Darkest Hour*,Biopic,2017,P;The Father*,Drama,2020,P;King Richard*,Biopic,2021,P;The Whale*,Drama,2022,P;Philadelphia*,Drama,1993,P;Capote*,Biopic,2005,P;Milk*,Biopic,2008,P;Crazy Heart*,Drama,2009,H;Erin Brockovich*,Biopic,2000,P;Monster*,Crime,2003,P;The Queen*,Drama,2006,P;The Reader*,Drama,2008,P;The Blind Side*,Drama,2009,P;Silver Linings Playbook*,Romance,2012,P;Blue Jasmine*,Drama,2013,P;Still Alice*,Drama,2014,P;Room*,Drama,2015,P;Three Billboards Outside Ebbing Missouri*,Drama,2017,H;The Favourite*,Comedy,2018,H;Frozen*,Animation,2013,H;Big Hero 6*,Animation,2014,H;Zootopia*,Animation,2016,H;Encanto*,Animation,2021,H;Ratatouille*,Animation,2007,H;Brave*,Animation,2012,H;Rango*,Animation,2011,P;Shrek*,Animation,2001,P;The Incredibles*,Animation,2004,H;Iron Man,Action,2008,H;Thor,Action,2011,H;Captain America: The Winter Soldier,Action,2014,H;Doctor Strange,Fantasy,2016,H;Avengers: Infinity War,Action,2018,H;Star Wars: A New Hope,Sci-Fi,1977,H;The Empire Strikes Back,Sci-Fi,1980,H;Jaws,Thriller,1975,P;E.T. the Extra-Terrestrial,Sci-Fi,1982,P;Raiders of the Lost Ark,Action,1981,P;Die Hard,Action,1988,H;Home Alone,Comedy,1990,H;The Sixth Sense,Thriller,1999,H;The Truman Show,Comedy,1998,P;Memento,Thriller,2000,P;Kung Fu Panda,Animation,2008,P`,
+World:`Life Is Beautiful*,Drama,1997,P;Crouching Tiger Hidden Dragon*,Action,2000,N;Spirited Away*,Animation,2001,N;Pan's Labyrinth*,Fantasy,2006,P;La Vie en Rose*,Biopic,2007,P;A Separation*,Drama,2011,P;Amour*,Drama,2012,P;The Great Beauty*,Drama,2013,P;Roma*,Drama,2018,N;Drive My Car*,Drama,2021,P;All Quiet on the Western Front*,War,2022,N;The Zone of Interest*,Drama,2023,P;Flow*,Animation,2024,P;Cinema Paradiso,Drama,1988,P;My Neighbor Totoro,Animation,1988,N;Amelie,Romance,2001,P;City of God,Crime,2002,P;Oldboy,Thriller,2003,P;Howl's Moving Castle,Animation,2004,N;The Intouchables,Comedy,2011,N;Train to Busan,Horror,2016,N;Your Name,Animation,2016,P`},
+series:{
+Bollywood:`Breathe,Thriller,2018,P;Ghoul,Horror,2018,N;Yeh Meri Family,Comedy,2018,Z;College Romance,Comedy,2018,Z;Four More Shots Please!,Drama,2019,P;Leila,Drama,2019,N;Bard of Blood,Thriller,2019,N;Betaal,Horror,2020,N;Taj Mahal 1989,Romance,2020,N;Ray,Thriller,2021,N;Mumbai Diaries 26/11,Drama,2021,P;Guilty Minds,Drama,2022,P;Tanaav,Thriller,2022,S;Scoop,Crime,2023,N;Trial by Fire,Drama,2023,N;Khauf,Horror,2023,P;Dahaad,Crime,2023,P;The Night Manager,Thriller,2023,H`,
+Hollywood:`Seinfeld*,Comedy,1989,N;Frasier*,Comedy,1993,P;The West Wing*,Drama,1999,P;Mad Men*,Drama,2007,P;Modern Family*,Comedy,2009,H;Downton Abbey*,Drama,2010,P;Boardwalk Empire*,Crime,2010,H;Homeland*,Thriller,2011,H;Veep*,Comedy,2012,H;Fargo*,Crime,2014,P;Schitt's Creek*,Comedy,2015,N;The Handmaid's Tale*,Drama,2017,P;Big Little Lies*,Drama,2017,H;The Queen's Gambit*,Drama,2020,N;Mare of Easttown*,Crime,2021,H;The White Lotus*,Comedy,2021,H;The Simpsons*,Animation,1989,H;South Park,Animation,1997,P;Curb Your Enthusiasm,Comedy,2000,H;House M.D.,Drama,2004,P;Prison Break,Thriller,2005,P;Avatar: The Last Airbender,Animation,2005,P;How I Met Your Mother,Comedy,2005,H;Dexter,Crime,2006,P;The Big Bang Theory,Comedy,2007,N;Parks and Recreation,Comedy,2009,P;Suits,Drama,2011,N;Rick and Morty,Animation,2013,N;Brooklyn Nine-Nine,Comedy,2013,P;True Detective,Crime,2014,H;Silicon Valley,Comedy,2014,H;Westworld,Sci-Fi,2016,H;Cobra Kai,Action,2018,N;The Umbrella Academy,Sci-Fi,2019,N;Bridgerton,Romance,2020,N;Never Have I Ever,Comedy,2020,N;Dahmer,Crime,2022,N`,
+World:`Death Note,Animation,2006,N;Attack on Titan,Animation,2013,N;Elite,Drama,2018,N`}},AW={},have={};
+D.movies.concat(D.series).forEach(function(x){have[x[0]]=1});
+Object.keys(X3).forEach(function(k){Object.keys(X3[k]).forEach(function(n){X3[k][n].split(';').forEach(function(s){var a=s.split(','),aw=a[0].slice(-1)=='*',nm=aw?a[0].slice(0,-1):a[0];if(aw)AW[nm]=1;if(have[nm])return;have[nm]=1;D[k].push([nm,a[1],a[2],PL[a[3]]]);IND[nm]=n})})});
+["The Godfather","The Godfather Part II","Schindler's List","Forrest Gump","Braveheart","Titanic","Gladiator","The Silence of the Lambs","Slumdog Millionaire","Parasite","Oppenheimer","Everything Everywhere All at Once","Moonlight","Nomadland","The Departed","The Dark Knight","Joker","Inception","Interstellar","Mad Max: Fury Road","Gravity","Dune","Top Gun: Maverick","La La Land","Whiplash","Avatar","Jurassic Park","The Matrix","Terminator 2","Toy Story 3","WALL-E","Up","Coco","Inside Out","Soul","Into the Spider-Verse","Black Panther","Bohemian Rhapsody","Once Upon a Time in Hollywood","Django Unchained","Inglourious Basterds","Black Swan","Dunkirk","1917","Poor Things","Barbie","The Social Network","RRR","Spider-Man 2","Back to the Future","Avatar: The Way of Water","Goodfellas","The Lion King","Finding Nemo","Game of Thrones","Breaking Bad","The Crown","Succession","Chernobyl","Fleabag","The Marvelous Mrs. Maisel","The Sopranos","The Last of Us","The Bear","Shogun","Baby Reindeer","Beef","Black Mirror","Stranger Things","Squid Game","Ozark","Lost","Euphoria","The Mandalorian","Orange Is the New Black","The Office","Arcane","Sherlock","Delhi Crime"].forEach(function(x){AW[x]=1});
+["Parasite","Money Heist","Squid Game","Dark","Lupin"].forEach(function(x){IND[x]="World"});
+var S={later:[],want:[],seen:[]},lv=null,LN={later:'Watch later',want:'Want to watch',seen:'Watched'};
+try{var sv=JSON.parse(localStorage.getItem('hc_lists')||'null');if(sv)for(var kk in S)S[kk]=sv[kk]||[]}catch(e){}
+function sav(){try{localStorage.setItem('hc_lists',JSON.stringify(S))}catch(e){}}
+function lbtn(){$('lists').innerHTML=Object.keys(LN).map(function(k){return '<button data-k="'+k+'" class="'+(lv==k?'on':'')+'">'+LN[k]+'<small>'+S[k].length+'</small></button>'}).join('');
+[].forEach.call($('lists').children,function(b){b.onclick=function(){lv=lv==b.dataset.k?null:b.dataset.k;lim=60;lbtn();draw()}})}
+function inds(){var c={},aw=0;D[tab].forEach(function(x){var n=IND[x[0]]||'Hollywood';c[n]=(c[n]||0)+1;if(AW[x[0]])aw++});c.Oscars=aw;var L=['All'].concat(OR,['Oscars']);
+$('ind').innerHTML=L.map(function(n){return '<button class="'+(n==ind?'on':'')+'">'+(n=='Oscars'&&tab=='series'?'Emmys':n)+'<small>'+(n=='All'?D[tab].length:c[n]||0)+'</small></button>'}).join('');
+[].forEach.call($('ind').children,function(b,i){b.onclick=function(){ind=L[i];genre='All';chips();draw()}})}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function pill(){var b=document.querySelector('.tabs [aria-selected=true]');var p=$('pill');p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+(b.offsetLeft-5)+'px)'}
+function chips(){lim=60;lv=null;inds();lbtn();var g=['All'];D[tab].forEach(function(x){if((ind=='All'||(ind=='Oscars'?AW[x[0]]:(IND[x[0]]||'Hollywood')==ind))&&g.indexOf(x[1])<0)g.push(x[1])});
+$('chips').innerHTML=g.map(function(x){return '<button class="'+(x==genre?'on':'')+'">'+x+'</button>'}).join('');
+[].forEach.call($('chips').children,function(b){b.onclick=function(){genre=b.textContent;chips();draw()}})}
+var PAL=[['#1b2a49','#e86a33','#ffd8a8'],['#0f2e2e','#2ec4b6','#fdf0d5'],['#2b1b3d','#c8553d','#f6c28b'],['#1a1a2e','#e94560','#f5e6c8'],['#10253a','#f4a259','#e8f1f2'],['#2d1e2f','#d6a24a','#f8e9d2'],['#0b2b26','#8ecf9b','#f3f0d7'],['#2a0f14','#ff5d5d','#ffe1c6'],['#14213d','#fca311','#ffffff'],['#1d1f2f','#7aa2f7','#e3eaff']];
+function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function art(it){var h=hs(it[0]),g=it[1],o='',i,a,rx,ry,
+r=function(n){h=Math.imul(h^(h>>>15),2246822507)>>>0;h=(h^(h>>>13))>>>0;return h/4294967296*n},
+c=function(x,y,R,k,p){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+R.toFixed(1)+'" class="'+k+'" opacity="'+(p||1)+'"/>'},
+q=function(d,k,p){return '<path d="'+d+'" class="'+k+'" opacity="'+(p||1)+'"/>'},
+sk=function(){var s='',x=0,w,e;while(x<200){w=14+r(16);e=40+r(70);s+='<rect x="'+x.toFixed(0)+'" y="'+(205-e).toFixed(0)+'" width="'+w.toFixed(0)+'" height="'+e.toFixed(0)+'" class="fa"/>';x+=w+2}return s};
+if(g=='Sci-Fi'){var px=60+r(80),py=80+r(40);o=c(px,py,34+r(18),'fb')+'<ellipse cx="'+px.toFixed(0)+'" cy="'+py.toFixed(0)+'" rx="72" ry="14" class="sc" stroke-width="3" transform="rotate('+(-25+r(50)).toFixed(0)+' '+px.toFixed(0)+' '+py.toFixed(0)+')"/>';for(i=0;i<24;i++)o+=c(r(200),r(190),.6+r(1.4),'fc',.8)}
+else if(g=='Horror')o=c(100,85,38,'fc',.92)+q('M0 205L30 150 38 205ZM60 205L82 130 96 205ZM120 205L150 140 162 205ZM170 205L188 160 200 205Z','fa',.9)+'<ellipse cx="100" cy="196" rx="120" ry="16" class="fc" opacity=".12"/>';
+else if(g=='Romance')o=c(80,100,46,'fb',.85)+c(120,100,46,'fc',.75)+q('M0 190Q100 170 200 190V210H0Z','fa',.7);
+else if(g=='Comedy'){o=c(100,100,40,'fb');for(i=0;i<14;i++){a=i*Math.PI/7;o+='<line x1="'+(100+Math.cos(a)*50).toFixed(1)+'" y1="'+(100+Math.sin(a)*50).toFixed(1)+'" x2="'+(100+Math.cos(a)*68).toFixed(1)+'" y2="'+(100+Math.sin(a)*68).toFixed(1)+'" class="sc" stroke-width="5" stroke-linecap="round"/>'}o+=q('M80 108Q100 132 120 108','sa')}
+else if(g=='Action'){for(i=0;i<18;i++){a=i*Math.PI/9+r(.2);o+=q('M100 105L'+(100+Math.cos(a)*150).toFixed(0)+' '+(105+Math.sin(a)*150).toFixed(0)+' '+(100+Math.cos(a+.14)*150).toFixed(0)+' '+(105+Math.sin(a+.14)*150).toFixed(0)+'Z','fb',.55)}o+=c(100,105,20,'fc')}
+else if(g=='Thriller'){o=c(140+r(30),60,18,'fc',.9)+sk();for(i=0;i<18;i++){rx=r(200);ry=r(120);o+='<line x1="'+rx.toFixed(0)+'" y1="'+ry.toFixed(0)+'" x2="'+(rx-14).toFixed(0)+'" y2="'+(ry+30).toFixed(0)+'" class="sc" opacity=".25"/>'}}
+else if(g=='Crime'){for(i=0;i<9;i++)o+='<rect x="0" y="'+(20+i*16)+'" width="200" height="6" class="fc" opacity=".14"/>';o+=c(100,95,40,'fb',.9)+sk()}
+else if(g=='Drama'||g=='Biopic')o=c(100,100,70,'fc',.18)+c(92+r(16),92,26,'fb')+q('M42 205Q100 120 158 205Z','fb',.9);
+else if(g=='Animation'){for(i=0;i<8;i++)o+=c(20+r(160),50+r(130),14+r(26),['fb','fc','fb'][i%3],.85)}
+else if(g=='Fantasy'){o=c(150,52,20,'fc',.9)+q('M0 205L50 120 95 190 135 105 200 205Z','fa',.85)+q('M80 175V135L86 125 92 135V150H108V130L114 120 120 130V175Z','fb');for(i=0;i<16;i++)o+=c(r(200),r(100),.8,'fc',.8)}
+else if(g=='War')o=c(100,150,46,'fb',.9)+q('M0 205L40 160 80 185 130 150 200 190V210H0Z','fa',.9)+'<ellipse cx="60" cy="110" rx="50" ry="14" class="fc" opacity=".12"/>';
+else if(g=='Western')o=c(100,150,60,'fb',.9)+q('M0 205V170H28V155H60V170H90V205ZM120 205V175H150V160H185V175H200V205Z','fa',.9);
+else if(g=='Musical')o=q('M100 0L60 205H140Z','fc',.2)+q('M0 0H60Q40 100 55 205H0ZM200 0H140Q160 100 145 205H200Z','fb',.85)+c(100,170,24,'fc',.25);
+else o=c(100,100,50,'fb',.8)+c(130,80,30,'fc',.6);
+return '<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'+o+'</svg>'}
+function ini(s){var w=s.replace(/^(The|A)\s+/i,'').split(/[\s:]+/).filter(Boolean);return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase()}
+function draw(){
+var qq=($('q').value||'').trim().toLowerCase(),all=D.movies.concat(D.series),
+A=lv?all.filter(function(x){return S[lv].indexOf(x[0])>-1}):qq?all.filter(function(x){return x[0].toLowerCase().indexOf(qq)>-1}):D[tab].filter(function(x){var n=IND[x[0]]||'Hollywood';return (genre=='All'||x[1]==genre)&&(ind=='All'||(ind=='Oscars'?AW[x[0]]:n==ind))});
+A=A.slice().sort(function(a,b){return OR.indexOf(IND[a[0]]||'Hollywood')-OR.indexOf(IND[b[0]]||'Hollywood')});if(ind=='Oscars'&&!lv&&!qq)A.sort(function(a,b){return b[2]-a[2]});
+total=A.length;items=A.slice(0,lim);
+$('hint').textContent=lv?(total?total+' in '+LN[lv]+'. Tap one to open it.':'Nothing in '+LN[lv]+' yet. Open any title and add it here.'):qq?(total?total+' results for "'+qq+'".':'No titles match "'+qq+'". Try another name.'):total+' '+(ind=='All'?'':(ind=='Oscars'?(tab=='series'?'Emmy-winning':'Oscar-winning'):ind)+' ')+(tab=='movies'?'movies':'web series')+'. Tap a poster to see where to watch it.';
+var g=$('grid'),fr=document.createDocumentFragment(),last='';g.innerHTML='';
+items.forEach(function(it,i){var n=IND[it[0]]||'Hollywood';
+if(ind=='All'&&!lv&&!qq&&n!=last){last=n;var hd=document.createElement('h3');hd.className='gh';hd.textContent=n;fr.appendChild(hd)}
+var b=document.createElement('button');b.className='pc';var pl=PAL[hs(it[0])%PAL.length];b.style.cssText='--pa:'+pl[0]+';--pb:'+pl[1]+';--pc:'+pl[2];b.style.setProperty('--i',Math.min(i,24));b.setAttribute('aria-label',it[0]+', '+n+', '+it[1]);
+b.innerHTML='<span class="pf">'+art(it)+'<span class="sh"></span><span class="tp"><em>'+n+'</em><em>'+it[2]+(AW[it[0]]?' \u2605':'')+(S.seen.indexOf(it[0])>-1?' \u2713':'')+'</em></span><span class="bt"><b>'+it[0]+'</b><small>'+it[1]+'</small><u><i class="jw-mini">JW</i> JustWatch</u></span></span>';
+b.onmousemove=function(e){var q=b.getBoundingClientRect(),x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height;b.style.setProperty('--ry',(x-.5)*14+'deg');b.style.setProperty('--rx',(.5-y)*14+'deg');b.style.setProperty('--mx',x*100+'%');b.style.setProperty('--my',y*100+'%')};
+b.onclick=function(){openJustWatch(it[0])};fr.appendChild(b)});
+if(total>items.length){var m=document.createElement('button');m.className='surprise more';m.textContent='Show more ('+(total-items.length)+' left)';m.onclick=function(){lim+=60;draw()};fr.appendChild(m)}
+g.appendChild(fr)}
+function pick(b,it){b.classList.add('sel');setTimeout(function(){b.classList.remove('sel');showM(it)},240)}
+$('q').oninput=function(){lim=60;lv=null;lbtn();draw()};
+function showM(it){var p=P[it[3]],url=p[1]+encodeURIComponent(it[0]);
+$('ot').textContent=it[0];$('om').textContent=(IND[it[0]]||'Hollywood')+' · '+it[1]+' · '+it[2]+' · '+(tab=='movies'?'Movie':'Web series');
+$('op').textContent=it[3];$('od').style.setProperty('--pc',p[0]);$('og').href=url;$('og').textContent='Watch on '+it[3];
+var lt=$('lt');function rl(){lt.innerHTML=Object.keys(LN).map(function(k){var on=S[k].indexOf(it[0])>-1;return '<button class="'+(on?'on':'')+'" data-k="'+k+'">'+(on?'\u2713 ':'+ ')+LN[k]+'</button>'}).join('');[].forEach.call(lt.children,function(b){b.onclick=function(){$('cx').onclick();var k=b.dataset.k,i=S[k].indexOf(it[0]);if(i>-1)S[k].splice(i,1);else S[k].push(it[0]);sav();rl();lbtn();if(lv)draw()}})}rl();
+$('ov').classList.add('show');$('os').style.display='';
+var c=5,pr=$('pr');pr.style.transition='none';pr.style.width='0';$('cd').textContent=c;
+setTimeout(function(){pr.style.transition='width 5s linear';pr.style.width='100%'},30);
+clearInterval(timer);timer=setInterval(function(){c--;$('cd').textContent=c;if(c<=0){clearInterval(timer);close();window.open(url,'_blank','noopener')}},1000)}
+function close(){clearInterval(timer);$('ov').classList.remove('show')}
+$('cx').onclick=function(){clearInterval(timer);$('pr').style.transition='none';$('pr').style.width='0';$('os').style.display='none'};
+$('ov').onclick=function(e){if(e.target==this)close()};
+document.onkeydown=function(e){if(e.key=='Escape')close()};
+$('og').addEventListener('click',function(){clearInterval(timer)});
+$('sur').onclick=function(){var all=document.querySelectorAll('.pc');if(!all.length)return;var i=Math.floor(Math.random()*all.length);all[i].scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){all[i].click()},500)};
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',x==b)});tab=b.dataset.k;genre='All';pill();chips();draw()}});
+
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){pill()},150)});
+document.fonts&&document.fonts.ready.then(pill);
+var it0=$('intro');if(it0){it0.onclick=function(){it0.classList.add('intro-out');setTimeout(function(){it0.remove()},650)};setTimeout(function(){if(it0&&it0.parentNode){it0.classList.add('intro-out');setTimeout(function(){if(it0.parentNode)it0.remove()},650)}},2100);if(matchMedia('(prefers-reduced-motion:reduce)').matches)it0.remove();}
+pill();chips();draw();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var keyInput=document.getElementById('apiKey'),saveBtn=document.getElementById('saveApi'),clearBtn=document.getElementById('clearApi'),status=document.getElementById('apiStatus'),searchBox=document.getElementById('q');
+  var apiKey='',remoteMode=false,remotePage=1,remoteTotal=0,remoteQuery='',remoteItems=[],searchTimer=null,posterCache={},posterQueue=[],posterBusy=0;
+  try{apiKey=sessionStorage.getItem('justwatch_omdb_key')||'';}catch(e){}
+  function say(msg,ok){status.textContent=msg;status.style.color=ok?'#a8d9bd':'#8998ae';}
+  function endpoint(params){var u=new URL('https://www.omdbapi.com/');params.apikey=apiKey;Object.keys(params).forEach(function(k){u.searchParams.set(k,params[k])});return u.toString();}
+  async function verifyKey(value){var u=new URL('https://www.omdbapi.com/');u.searchParams.set('apikey',value);u.searchParams.set('s','Inception');var r;try{r=await fetch(u.toString(),{cache:'no-store'});}catch(e){throw new Error('Browser network/CORS block: OMDb could not be reached from this page. Try opening it through a local web server (not file://). For a public site, use a backend proxy.');}if(!r.ok)throw new Error('OMDb returned HTTP '+r.status+'.');var d=await r.json();if(d.Error&&/invalid api key/i.test(d.Error))throw new Error('OMDb rejected this key. Generate a fresh key and activate it from the OMDb email.');if(d.Error&&/limit/i.test(d.Error))throw new Error('OMDb daily request limit reached.');if(d.Response!=='True'&&!d.Error)throw new Error('OMDb key check failed.');return true;}
+  saveBtn.addEventListener('click',async function(){var value=(keyInput.value||'').trim();if(!value){say('Paste a fresh OMDb API key. Do not use keys shared in chat.');return;}saveBtn.disabled=true;saveBtn.textContent='Checking…';say('Checking your key with OMDb…');try{var valid=await verifyKey(value);if(!valid)throw new Error('OMDb did not accept that key. Check it or request a fresh key.');apiKey=value;try{sessionStorage.setItem('justwatch_omdb_key',value);}catch(e){}keyInput.value='';say('Connected for this browser tab. Search to load real posters.',true);saveBtn.textContent='Connected';if(searchBox.value.trim().length>=2)runRemoteSearch(searchBox.value.trim(),1);else decorateLocalPosters();}catch(err){say(err.message||'Could not connect. Check your internet and API key.');saveBtn.textContent='Connect';}finally{saveBtn.disabled=false;}});
+  clearBtn.addEventListener('click',function(){apiKey='';try{sessionStorage.removeItem('justwatch_omdb_key');}catch(e){}keyInput.value='';saveBtn.textContent='Connect';say('API key cleared from this tab.');remoteMode=false;draw();});
+  if(apiKey){say('OMDb key available in this tab. Search to load real posters.',true);saveBtn.textContent='Connected';}
+  function posterUrl(v){return v&&v!=='N/A'&&/^https?:\/\//i.test(v)?v:'';}
+  function addPoster(imgUrl,box){if(!imgUrl||!box)return;var img=document.createElement('img');img.className='ph';img.alt='';img.loading='lazy';img.decoding='async';img.src=imgUrl;img.onload=function(){img.classList.add('on');box.classList.add('has-poster');};img.onerror=function(){img.remove();};box.insertBefore(img,box.firstChild);}
+  function drainPosterQueue(){while(posterBusy<3&&posterQueue.length){var job=posterQueue.shift();posterBusy++;(async function(j){try{var d=await fetch(endpoint({t:j.title,plot:'short'})).then(function(r){return r.json()});var url=posterUrl(d.Poster);posterCache[j.title.toLowerCase()]=url;if(url&&j.box.isConnected)addPoster(url,j.box);}catch(e){}finally{posterBusy--;drainPosterQueue();}})(job);}}
+  var posterObserver=('IntersectionObserver' in window)?new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;var card=entry.target;posterObserver.unobserve(card);var title=card.getAttribute('data-poster-title'),box=card.querySelector('.pf');if(!title||!box||box.querySelector('.ph'))return;var cached=posterCache[title.toLowerCase()];if(cached){addPoster(cached,box);return;}if(posterCache[title.toLowerCase()]==='')return;posterQueue.push({title:title,box:box});drainPosterQueue();});},{rootMargin:'260px 0px'}):null;
+  function decorateLocalPosters(){if(!apiKey||remoteMode)return;var cards=document.querySelectorAll('#grid .pc');var localItems=window.items||[];cards.forEach(function(card,i){var it=localItems[i];if(!it)return;var title=it[0],box=card.querySelector('.pf');if(!box||box.querySelector('.ph'))return;card.setAttribute('data-poster-title',title);var cached=posterCache[title.toLowerCase()];if(cached){addPoster(cached,box);return;}if(posterCache[title.toLowerCase()]==='')return;if(posterObserver)posterObserver.observe(card);else if(i<12){posterQueue.push({title:title,box:box});}});drainPosterQueue();}
+  var baseDraw=window.draw;window.draw=function(){baseDraw();if(!remoteMode){decorateLocalPosters();}};
+  async function runRemoteSearch(query,page){if(!apiKey){remoteMode=false;draw();say('Connect an OMDb key to search the wider catalogue and load real posters.');return;}remoteMode=true;remoteQuery=query;remotePage=page;var type=(window.tab==='series'?'series':'movie');say('Searching OMDb…');var grid=document.getElementById('grid');if(page===1)grid.innerHTML='<div class="gh">SEARCH RESULTS</div>';
+    try{var d=await fetch(endpoint({s:query,type:type,page:String(page)})).then(function(r){if(!r.ok)throw new Error('OMDb request failed ('+r.status+').');return r.json();});if(d.Response!=='True'){if(page===1){grid.innerHTML='';document.getElementById('hint').textContent=d.Error||'No matching titles found.';}say(d.Error||'No more results.');return;}
+      remoteTotal=parseInt(d.totalResults||'0',10);var results=d.Search||[];if(page===1){remoteItems=[];grid.innerHTML='';}remoteItems=remoteItems.concat(results);document.getElementById('hint').textContent='Showing '+remoteItems.length+' of '+remoteTotal.toLocaleString()+' OMDb matches for “'+query+'”. Posters are supplied by OMDb where available.';
+      results.forEach(function(it,i){var b=document.createElement('button');b.className='pc';b.style.setProperty('--i',i%24);b.setAttribute('aria-label',it.Title+' '+it.Year);var poster=posterUrl(it.Poster);b.innerHTML='<span class="pf">'+(poster?'<img class="ph on" loading="lazy" decoding="async" alt="">':'<span class="bg">'+escapeHtml((it.Title||'?').slice(0,1).toUpperCase())+'</span>')+'<span class="sh"></span><span class="tp"><em>'+String(it.Type||type).toUpperCase()+'</em><em>'+escapeHtml(it.Year||'')+'</em></span><span class="bt"><b>'+escapeHtml(it.Title||'Untitled')+'</b><small>'+escapeHtml(it.Type||type)+'</small><u><i class="jw-mini">JW</i> JustWatch</u></span></span>';
+        var im=b.querySelector('img.ph');if(im){im.src=poster;im.onerror=function(){im.remove();};}
+        b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.style.setProperty('--ry',(x-.5)*9+'deg');b.style.setProperty('--rx',(.5-y)*9+'deg');});
+        var rating=document.createElement('span');rating.className='imdb-badge';rating.textContent='IMDb · …';b.querySelector('.tp').appendChild(rating);fetch(endpoint({i:it.imdbID,plot:'short'})).then(function(r){return r.json();}).then(function(detail){if(detail.imdbRating&&detail.imdbRating!=='N/A')rating.textContent='★ IMDb '+detail.imdbRating;else rating.remove();}).catch(function(){rating.remove();});
+        b.addEventListener('click',function(){openJustWatch(it.Title);});grid.appendChild(b);});
+      var old=document.getElementById('remoteMore');if(old)old.remove();if(remoteItems.length<remoteTotal&&page<100){var more=document.createElement('button');more.id='remoteMore';more.className='surprise more';more.textContent='Load 10 more titles';more.addEventListener('click',function(){more.disabled=true;more.textContent='Loading…';runRemoteSearch(query,page+1);});grid.appendChild(more);}say('OMDb connected · '+remoteItems.length+' titles loaded in this search.',true);
+    }catch(err){say(err.message||'Search failed. Check your connection.');}}
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function openRemoteTitle(it){var ov=document.getElementById('ov'),title=it.Title||'Title',type=it.Type||'movie',year=it.Year||'',url='https://www.justwatch.com/in/search?q='+encodeURIComponent(title);document.getElementById('ot').textContent=title;document.getElementById('om').textContent=type.toUpperCase()+' · '+year+' · IMDb '+(it.imdbID||'');document.querySelector('.lab').textContent='Find streaming availability';document.getElementById('op').textContent='Search JustWatch';document.getElementById('od').style.setProperty('--pc','#d9b77e');document.getElementById('og').href=url;document.getElementById('og').textContent='Find where to watch';document.getElementById('os').style.display='none';document.querySelector('.bar2').style.display='none';var lt=document.getElementById('lt');lt.innerHTML='';['later','want','seen'].forEach(function(k){var btn=document.createElement('button');btn.textContent=(S[k].indexOf(title)>-1?'✓ ':'+ ')+LN[k];btn.className=S[k].indexOf(title)>-1?'on':'';btn.addEventListener('click',function(){var i=S[k].indexOf(title);if(i>-1)S[k].splice(i,1);else S[k].push(title);sav();btn.classList.toggle('on',i===-1);btn.textContent=(i===-1?'✓ ':'+ ')+LN[k];lbtn();});lt.appendChild(btn);});ov.classList.add('show');}
+  var oldShowM=window.showM;window.showM=function(it){document.querySelector('.lab').textContent='Find streaming availability';document.getElementById('op').textContent='Search JustWatch';document.getElementById('od').style.setProperty('--pc','#d9b77e');document.getElementById('og').href='https://www.justwatch.com/in/search?q='+encodeURIComponent(it[0]);document.getElementById('og').textContent='Find where to watch';document.getElementById('os').style.display='none';document.querySelector('.bar2').style.display='none';document.getElementById('ot').textContent=it[0];document.getElementById('om').textContent=(it[1]||'Title')+' · '+it[2];document.getElementById('lt').innerHTML='';['later','want','seen'].forEach(function(k){var btn=document.createElement('button');btn.textContent=(S[k].indexOf(it[0])>-1?'✓ ':'+ ')+LN[k];btn.className=S[k].indexOf(it[0])>-1?'on':'';btn.onclick=function(){var i=S[k].indexOf(it[0]);if(i>-1)S[k].splice(i,1);else S[k].push(it[0]);sav();btn.classList.toggle('on',i===-1);btn.textContent=(i===-1?'✓ ':'+ ')+LN[k];lbtn();};document.getElementById('lt').appendChild(btn);});document.getElementById('ov').classList.add('show');};
+  var oldClose=window.close;document.getElementById('cx').addEventListener('click',function(){document.querySelector('.bar2').style.display='block';});document.getElementById('ov').addEventListener('transitionend',function(e){if(e.target===this&&!this.classList.contains('show')){document.querySelector('.bar2').style.display='block';document.getElementById('os').style.display='';}});
+  searchBox.addEventListener('input',function(){clearTimeout(searchTimer);var q=(searchBox.value||'').trim();if(q.length<2){remoteMode=false;draw();if(apiKey)say('OMDb connected · search to discover more titles.',true);return;}if(apiKey){searchTimer=setTimeout(function(){runRemoteSearch(q,1);},450);}else{remoteMode=false;draw();}});
+  document.querySelectorAll('.tabs button').forEach(function(btn){btn.addEventListener('click',function(){if(apiKey&&searchBox.value.trim().length>=2)runRemoteSearch(searchBox.value.trim(),1);});});
+  // Restore premium modal behaviour and keep streaming claims honest.
+  document.getElementById('ov').addEventListener('click',function(e){if(e.target===this){document.querySelector('.bar2').style.display='block';document.getElementById('os').style.display='';}});
+})();
+</script>
+
+
+<style>
+/* Conversational Assistant Director */
+#assistant-launch{position:fixed;right:24px;bottom:24px;z-index:30;border:1px solid rgba(222,199,162,.35);border-radius:18px;padding:13px 18px;background:linear-gradient(135deg,#e9d8ba,#b99b72);color:#111a28;font:800 .82rem var(--b);box-shadow:0 14px 40px #0008;cursor:pointer}
+#assistant-panel{position:fixed;right:24px;bottom:82px;z-index:31;width:min(410px,calc(100vw - 28px));height:min(650px,78vh);display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(205,221,242,.2);border-radius:22px;background:linear-gradient(150deg,rgba(27,42,63,.99),rgba(8,15,26,.99));box-shadow:0 25px 90px #000b;backdrop-filter:blur(20px)}
+#assistant-panel.open{display:flex;animation:panelIn .22s ease-out}@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.as-head{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-bottom:1px solid rgba(205,221,242,.12)}.as-head strong{font:800 1.05rem var(--h);color:#ead7b6;letter-spacing:.03em}.as-head button{background:none;border:0;color:#aebbd0;font-size:1.4rem;cursor:pointer}
+#as-chat{flex:1;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:11px}.as-msg{max-width:90%;padding:11px 13px;border-radius:15px;font-size:.8rem;line-height:1.55;white-space:pre-wrap}.as-bot{align-self:flex-start;background:rgba(255,255,255,.075);border:1px solid rgba(190,211,239,.12);color:#e4eaf3;border-bottom-left-radius:5px}.as-user{align-self:flex-end;background:linear-gradient(135deg,#e9d8ba,#b99b72);color:#111a28;border-bottom-right-radius:5px}
+.as-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}.as-quick button{border:1px solid rgba(190,211,239,.2);border-radius:999px;padding:8px 11px;background:rgba(255,255,255,.05);color:#e1e8f2;font:600 .72rem var(--b);cursor:pointer}.as-quick button:hover{background:rgba(220,196,157,.18);border-color:#cdb58f}
+.as-compose{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(205,221,242,.12)}.as-compose input{flex:1;min-width:0;border:1px solid rgba(190,211,239,.18);border-radius:12px;padding:12px;background:rgba(4,10,19,.55);color:#fff;outline:none;font:500 .78rem var(--b)}.as-compose button{border:0;border-radius:12px;padding:0 15px;background:linear-gradient(135deg,#e9d8ba,#b99b72);color:#111a28;font-weight:800;cursor:pointer}
+.as-reco{display:block;width:100%;text-align:left;margin-top:7px;padding:10px 12px;border:1px solid rgba(190,211,239,.14);border-radius:12px;background:rgba(255,255,255,.045);color:#f0e5d2;cursor:pointer}.as-reco small{display:block;color:#9eacc0;margin-top:3px;font-size:.68rem}
+@media(max-width:600px){#assistant-launch{right:14px;bottom:14px}#assistant-panel{right:14px;bottom:72px}}
+</style>
+<script>
+(function(){
+  window.openJustWatch=function(title){if(!title)return;window.location.href='https://www.justwatch.com/in/search?q='+encodeURIComponent(title);};
+  var keyBox=document.getElementById('apiKey');
+  function currentKey(){try{return sessionStorage.getItem('justwatch_omdb_key')||'';}catch(e){return '';}}
+  function addLocalRatings(){var key=currentKey();if(!key)return;var cards=document.querySelectorAll('#grid .pc');cards.forEach(function(card,i){if(card.dataset.ratingRequested)return;var it=(window.items||[])[i];if(!it)return;card.dataset.ratingRequested='1';var badge=document.createElement('span');badge.className='imdb-badge';badge.textContent='IMDb · …';var top=card.querySelector('.tp');if(top)top.appendChild(badge);var u=new URL('https://www.omdbapi.com/');u.searchParams.set('apikey',key);u.searchParams.set('t',it[0]);u.searchParams.set('type',window.tab==='series'?'series':'movie');fetch(u.toString()).then(function(r){return r.json();}).then(function(d){if(d.imdbRating&&d.imdbRating!=='N/A')badge.textContent='★ IMDb '+d.imdbRating;else badge.remove();}).catch(function(){badge.remove();});});}
+  var baseDraw=window.draw;window.draw=function(){baseDraw();setTimeout(addLocalRatings,80);};
+
+  var launch=document.createElement('button');launch.id='assistant-launch';launch.textContent='✦ Assistant Director';document.body.appendChild(launch);
+  var panel=document.createElement('section');panel.id='assistant-panel';panel.setAttribute('aria-label','Assistant Director movie recommendation chat');
+  panel.innerHTML='<div class="as-head"><strong>✦ ASSISTANT DIRECTOR</strong><button type="button" aria-label="Close assistant">×</button></div><div id="as-chat" aria-live="polite"></div><form class="as-compose" id="as-form"><input id="as-input" autocomplete="off" placeholder="Tell me your mood or taste…" aria-label="Your message"><button type="submit">Send</button></form>';
+  document.body.appendChild(panel);
+  var chat=document.getElementById('as-chat'), input=document.getElementById('as-input'), stage='format', chosen='';
+  function message(text,who){var d=document.createElement('div');d.className='as-msg '+(who==='user'?'as-user':'as-bot');d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+  function choices(values,fn){var wrap=document.createElement('div');wrap.className='as-quick';values.forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=function(){wrap.remove();message(v,'user');fn(v);};wrap.appendChild(b);});chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;}
+  function startChat(){chat.innerHTML='';stage='format';chosen='';message('Hello cinephile! 🎬\nMain Assistant Director hoon — aapke mood, taste aur preferences ko samajhkar aapke liye movies aur web series recommend karunga.\n\nAaj kya dekhna chahenge?','bot');choices(['Movie 🍿','Web series 📺','Dono mein se kuch bhi'],function(v){chosen=v.indexOf('Movie')===0?'movies':v.indexOf('Web')===0?'series':'both';stage='taste';message('Great choice! Ab apna mood ya taste bataiye. Aapko kis type ki story dekhne ka mann hai? Jaise mind-bending, thriller, emotional, comedy, dark, inspiring, suspenseful — ya apne words mein bata dijiye. Language preference bhi likh sakte hain.','bot');});}
+  function recommend(text){var all=(window.D&&window.D.movies&&window.D.series)?(chosen==='both'?window.D.movies.concat(window.D.series):window.D[chosen].slice()):[];var q=text.toLowerCase();var terms={ 'mind-bending':['sci-fi','thriller'], 'mind bending':['sci-fi','thriller'], 'thriller':['thriller'], 'suspense':['thriller','crime'], 'crime':['crime'], 'action':['action'], 'comedy':['comedy'], 'funny':['comedy'], 'romance':['romance'], 'love':['romance'], 'emotional':['drama','romance'], 'sad':['drama'], 'feel good':['comedy','animation','romance'], 'feel-good':['comedy','animation','romance'], 'horror':['horror'], 'scary':['horror'], 'fantasy':['fantasy'], 'animation':['animation'], 'inspiring':['drama'], 'realistic':['drama','crime'], 'dark':['crime','thriller','horror'], 'intense':['crime','thriller','action'], 'sci fi':['sci-fi'], 'science fiction':['sci-fi']};
+    var genres=[];Object.keys(terms).forEach(function(k){if(q.indexOf(k)>-1)genres=genres.concat(terms[k]);});genres=Array.from(new Set(genres));
+    var region='';if(/hindi|bollywood|indian|india/.test(q))region='India';else if(/english|hollywood/.test(q))region='Hollywood';else if(/korean|japanese|international|foreign/.test(q))region='World';
+    var scored=all.map(function(it){var g=it[1].toLowerCase(),n=(window.IND||{})[it[0]]||'Hollywood',score=0;if(!genres.length||genres.indexOf(g)>-1)score+=4;if(region==='India'&&['Bollywood','South'].indexOf(n)>-1)score+=3;if(region==='Hollywood'&&n==='Hollywood')score+=3;if(region==='World'&&n==='World')score+=3;if(q.indexOf(it[0].toLowerCase())>-1)score+=5;return {it:it,score:score,region:n};}).sort(function(a,b){return b.score-a.score;});
+    var top=scored.filter(function(x){return x.score>0;}).slice(0,5);if(!top.length)top=scored.slice(0,5);
+    message('Aapki preference ke hisaab se meri picks ye hain. Kisi title par tap karke JustWatch India par availability check kar sakte hain:','bot');
+    top.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='as-reco';var strong=document.createElement('b');strong.textContent=x.it[0]+' · '+x.it[2];var small=document.createElement('small');small.textContent=x.it[1]+' · '+x.region+' · '+(chosen==='both'?(window.D.movies.indexOf(x.it)>-1?'Movie':'Web series'):(chosen==='movies'?'Movie':'Web series'));b.appendChild(strong);b.appendChild(small);b.onclick=function(){window.openJustWatch(x.it[0]);};chat.appendChild(b);});
+    choices(['Nayi recommendations','Change mood','Start again'],function(v){if(v==='Nayi recommendations'){message('Apna mood ya taste thoda aur detail mein bataiye.','bot');stage='taste';}else if(v==='Change mood'){message('Bilkul. Ab kis mood ki recommendation chahiye?','bot');stage='taste';}else startChat();});chat.scrollTop=chat.scrollHeight;
+  }
+  function send(text){text=(text||'').trim();if(!text)return;message(text,'user');input.value='';if(stage==='taste'){recommend(text);}else{message('Pehle batayein: aap movie dekhna chahenge ya web series?','bot');choices(['Movie 🍿','Web series 📺','Dono mein se kuch bhi'],function(v){chosen=v.indexOf('Movie')===0?'movies':v.indexOf('Web')===0?'series':'both';stage='taste';message('Ab apna mood ya taste bataiye — main uske hisaab se picks dunga.','bot');});}}
+  document.getElementById('as-form').onsubmit=function(e){e.preventDefault();send(input.value);};
+  launch.onclick=function(){panel.classList.add('open');if(!panel.dataset.started){panel.dataset.started='1';startChat();}input.focus();};
+  panel.querySelector('.as-head button').onclick=function(){panel.classList.remove('open');};
+})();
+</script>
+
+<script>
+(function(){
+var ALL=D.movies.concat(D.series),$=function(i){return document.getElementById(i)};
+function F(a){var r=[];a.forEach(function(n){var f=ALL.filter(function(x){return x[0]==n})[0];if(f)r.push(f)});return r}
+function top(a,n){var r=F(a);ALL.forEach(function(x){if(r.length<n&&r.indexOf(x)<0&&AW[x[0]])r.push(x)});return r.slice(0,n)}
+var PC={};try{PC=JSON.parse(localStorage.getItem('rl_pc')||'{}')}catch(e){}
+var DK='229204ac',Q=[],busy=0,INF={};
+function put(b,u){if(!u)return;var im=new Image();im.className='ph';im.alt='';im.onload=function(){if(b.querySelector('.ph'))return;b.insertBefore(im,b.firstChild);if(b.classList.contains('pf'))b.classList.add('has-poster');requestAnimationFrame(function(){im.classList.add('on')})};im.src=u}
+function tk(){var k='';try{k=localStorage.getItem('kh_tmdb_key')||''}catch(e){}if(!/^[0-9a-f]{32}$/i.test(k))k=window.JW_TMDB_KEY||'';return /^[0-9a-f]{32}$/i.test(k)?k:''}
+function runQ(){while(busy<4&&Q.length){var j=Q.shift();busy++;j().then(function(){busy--;runQ()},function(){busy--;runQ()})}}
+function J(u){return fetch(u).then(function(r){return r.json()})}
+function Z(){return ''}
+function get(it){var t=it[0];if(it.poster)return Promise.resolve(it.poster);if(PC[t])return Promise.resolve(PC[t]);if(INF[t])return INF[t];
+var k=tk(),o=DK;try{o=sessionStorage.getItem('justwatch_omdb_key')||DK}catch(e){}var tv=D.series.indexOf(it)>-1,y=+it[2];
+INF[t]=new Promise(function(res){Q.push(function(){
+var p=Promise.resolve('');
+if(k)p=J('https://api.themoviedb.org/3/search/'+(tv?'tv':'movie')+'?api_key='+k+'&query='+encodeURIComponent(t)).then(function(d){var h=(d.results||[]).filter(function(x){return x.poster_path})[0];return h?'https://image.tmdb.org/t/p/w780'+h.poster_path:''}).catch(Z);
+return p.then(function(u){return u||J('https://www.omdbapi.com/?apikey='+o+'&t='+encodeURIComponent(t)+'&y='+y+'&type='+(tv?'series':'movie')).then(function(d){return d.Poster&&d.Poster!='N/A'?d.Poster.replace(/^http:/,'https:').replace(/_V1_.*?\.jpg$/,'_V1_SX700.jpg'):''}).catch(Z)})
+.then(function(u){return u||(tv?J('https://api.tvmaze.com/singlesearch/shows?q='+encodeURIComponent(t)).then(function(d){var i=d&&d.image;return i?(i.original||i.medium||'').replace(/^http:/,'https:'):''}):J('https://itunes.apple.com/search?term='+encodeURIComponent(t)+'&entity=movie&limit=5').then(function(d){var b=(d.results||[]).filter(function(x){return Math.abs(+(x.releaseDate||'0').slice(0,4)-y)<=1})[0];return b&&b.artworkUrl100?b.artworkUrl100.replace('100x100bb','600x900bb'):''})).catch(Z)})
+.then(function(u){if(u){PC[t]=u;try{localStorage.setItem('rl_pc',JSON.stringify(PC))}catch(e){}}res(u)})});runQ()});return INF[t]}
+function poster(it,b,big){if(it.poster)return put(b,big&&it.big?it.big:it.poster);get(it).then(function(u){put(b,u)})}
+function pal(it){var pl=PAL[hs(it[0])%PAL.length];return '--pa:'+pl[0]+';--pb:'+pl[1]+';--pc:'+pl[2]}
+function rp(it,big){var s=document.createElement('span');s.className='rp';s.style.cssText=pal(it);s.innerHTML=art(it);poster(it,s,big);return s}
+function card(it){var b=document.createElement('button');b.className='rc';b.appendChild(rp(it));var m=[it[2],it[1]].filter(Boolean).join(' · ');b.insertAdjacentHTML('beforeend','<b>'+it[0]+'</b><small>'+m+'</small>');b.onclick=function(){openJustWatch(it[0])};return b}
+function fill(id,list){var r=$(id);r.innerHTML='';list.forEach(function(x){r.appendChild(card(x))})}
+var TR=F(['Oppenheimer','Dune','RRR','Inception','Breaking Bad','Shogun','Panchayat','Kantara','The Last of Us','Parasite','Interstellar','Squid Game']);
+var TV=F(['Breaking Bad','Stranger Things','Money Heist','Panchayat','Mirzapur','Sacred Games','The Family Man','Scam 1992','Game of Thrones','Squid Game','Delhi Crime','Kota Factory','The Boys','Gullak']);
+var IN=ALL.filter(function(x){var n=IND[x[0]];return n=='Bollywood'||n=='South'}).slice(0,16);
+var AWL=top(['The Godfather','Parasite','Oppenheimer','Schindler\u2019s List','Breaking Bad','Succession','Chernobyl','Fleabag'],14);
+function build(){TR=TR.length?TR:ALL.slice(0,12);orbit();show(0);fill('r-tv',TV);fill('r-in',IN);fill('r-aw',AWL)}
+/* orbit */
+var ring=$('ring'),rot=0,vel=.18,drag=false,lx=0,paused=false,N=14;
+function orbit(){ring.innerHTML='';var src=TR.concat(TV,IN).filter(function(x,i,a){return a.indexOf(x)==i}).slice(0,N);while(src.length<N)src.push(ALL[src.length]);
+var cw=Math.min(150,Math.max(96,innerWidth*.13)),R=Math.round(cw/2/Math.tan(Math.PI/N)*1.12);
+src.forEach(function(it,i){var c=document.createElement('div');c.className='oc';c.style.cssText=pal(it)+';transform:rotateY('+i*360/N+'deg) translateZ('+R+'px)';c.appendChild(rp(it));c.title=it[0];c.onclick=function(){if(Math.abs(lx)<4)openJustWatch(it[0])};ring.appendChild(c)})}
+function spin(){if(!paused&&!drag)rot+=.16;if(!drag){rot+=vel;vel*=.94}ring.style.transform='translateZ(-80px) rotateX(-6deg) rotateY('+rot+'deg)';requestAnimationFrame(spin)}
+var ob=$('ob'),sx=0;ob.onpointerdown=function(e){drag=true;sx=lx=e.clientX;};
+ob.onpointermove=function(e){if(!drag)return;var d=e.clientX-lx;rot+=d*.35;vel=d*.12;lx=e.clientX};
+ob.onpointerleave=ob.onpointerup=ob.onpointercancel=function(e){drag=false;lx=e.clientX-sx};
+$('obp').onclick=function(){paused=!paused;this.textContent=paused?'Resume motion':'Pause motion'};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){paused=true;$('obp').textContent='Resume motion'}
+/* showcase */
+var cur=0,tm;
+function show(i){if(!TR.length)return;cur=(i+TR.length)%TR.length;var it=TR[cur],p=$('spp'),inf=$('spi');
+p.style.animation='none';inf.style.animation='none';void p.offsetWidth;p.style.animation='';inf.style.animation='';
+p.innerHTML='';p.appendChild(rp(it,true));
+var reg=IND[it[0]]||'Hollywood',m=[it[2],it[1],it.vote?it.vote.toFixed(1)+'/10':'',it.vote?'':reg,it[3]].filter(Boolean).join(' · ');
+inf.innerHTML='<div class="sp-no">'+('0'+(cur+1)).slice(-2)+'</div><div class="sp-t">'+it[0]+'</div><div class="sp-m">'+m+(AW[it[0]]?' · \u2605 Award winner':'')+'</div>'+(it.ov?'<div class="sp-o">'+it.ov+'</div>':'')+'<button class="btn" id="sw">Where to watch</button><button class="btn g" id="sl">Movies like this</button>';
+$('sw').onclick=function(){openJustWatch(it[0])};$('sl').onclick=function(){var q=$('q');q.value=it[0].split(':')[0];q.dispatchEvent(new Event('input'));$('browse').scrollIntoView({behavior:'smooth'})};
+var bg=$('spbg'),im=p.querySelector('img');bg.style.backgroundImage='';if(it.poster)bg.style.backgroundImage='url('+it.poster+')';
+[].forEach.call($('th').children,function(b,j){b.classList.toggle('on',j==cur)});
+var g=$('sppg');g.classList.remove('go');void g.offsetWidth;g.classList.add('go');clearTimeout(tm);tm=setTimeout(function(){show(cur+1)},6000)}
+function thumbs(){var t=$('th');t.innerHTML='';TR.forEach(function(it,i){var b=document.createElement('button');b.appendChild(rp(it));b.insertAdjacentHTML('beforeend','<i>'+('0'+(i+1)).slice(-2)+'</i>');b.onclick=function(){show(i)};t.appendChild(b)})}
+$('sp').onmouseenter=function(){clearTimeout(tm);$('sppg').classList.remove('go')};$('sp').onmouseleave=function(){show(cur)};
+/* moods */
+var MD={'Mind-bending':'Sci-Fi','Edge of your seat':'Thriller','Epic':'Action','Dark':'Crime','Feel-good':'Comedy','Heartwarming':'Drama','Romantic':'Romance','Magical':'Fantasy','Animated':'Animation'};
+$('mood').innerHTML=Object.keys(MD).map(function(k){return '<button data-g="'+MD[k]+'">'+k+'</button>'}).join('');
+[].forEach.call($('mood').children,function(b){b.onclick=function(){ind='All';genre=b.dataset.g;$('q').value='';chips();draw();$('browse').scrollIntoView({behavior:'smooth'})}});
+[].forEach.call(document.querySelectorAll('[data-tab],[data-ind]'),function(a){a.onclick=function(e){e.preventDefault();if(a.dataset.tab)document.querySelector('.tabs [data-k='+a.dataset.tab+']').click();if(a.dataset.ind){ind=a.dataset.ind;genre='All';chips();draw()}$('browse').scrollIntoView({behavior:'smooth'})}});
+/* tools */
+$('t1').onclick=function(){$('sur').click()};$('t2').onclick=function(){$('assistant-launch').click()};
+$('t3').onclick=function(){var b=$('lists').children[0];if(b)b.click();$('browse').scrollIntoView({behavior:'smooth'})};
+[].forEach.call(document.querySelectorAll('.tl'),function(c){c.onmousemove=function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+[].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});
+/* palette */
+var pa=$('pal'),pi=$('pi'),pl=$('pl'),sel=0,res=[];
+function ps(){var q=pi.value.trim().toLowerCase();res=q?ALL.filter(function(x){return x[0].toLowerCase().indexOf(q)>-1}).slice(0,8):TR.slice(0,6);sel=0;pl.innerHTML=res.map(function(x,i){return '<li class="'+(i?'':'on')+'">'+x[0]+'<small>'+x[2]+' \u00b7 '+x[1]+'</small></li>'}).join('');
+[].forEach.call(pl.children,function(li,i){li.onclick=function(){openJustWatch(res[i][0])}})}
+function po(o){pa.classList.toggle('on',o);if(o){pi.value='';ps();pi.focus()}}
+$('srch').onclick=function(){po(true)};pa.onclick=function(e){if(e.target==pa)po(false)};pi.oninput=ps;
+document.addEventListener('keydown',function(e){var t=(e.target.tagName||'');if(e.key=='/'&&t!='INPUT'&&t!='TEXTAREA'){e.preventDefault();po(true)}else if(e.key=='Escape')po(false);else if(pa.classList.contains('on')){if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();sel=(sel+(e.key=='ArrowDown'?1:-1)+res.length)%res.length;[].forEach.call(pl.children,function(li,i){li.classList.toggle('on',i==sel)})}else if(e.key=='Enter'&&res[sel])openJustWatch(res[sel][0])}});
+/* live data (TMDB) */
+$('keyb').onclick=function(){var k=prompt('TMDB API Key (v3) \u2014 free at themoviedb.org/settings/api. Khali chhodo to live data band.',tk());if(k===null)return;try{localStorage.setItem('kh_tmdb_key',k.trim());localStorage.removeItem('rl_pc')}catch(e){}location.reload()};
+function conv(r,tv){var a=[r.title||r.name,'',(r.release_date||r.first_air_date||'').slice(0,4),''];a.poster=r.poster_path?'https://image.tmdb.org/t/p/w500'+r.poster_path:'';a.big=r.poster_path?'https://image.tmdb.org/t/p/original'+r.poster_path:'';a.ov=r.overview||'';a.vote=r.vote_average||0;a.date=r.release_date||'';return a}
+function api(p,q){return fetch('https://api.themoviedb.org/3'+p+'?api_key='+tk()+(q||'')).then(function(r){return r.json()}).then(function(d){return d.results||[]})}
+function live(){if(!tk())return;
+api('/trending/movie/week').then(function(r){var l=r.filter(function(x){return x.poster_path}).slice(0,12).map(conv);if(l.length){TR=l;$('trSub').textContent='What the world is watching right now.';orbit();thumbs();show(0)}}).catch(function(){});
+api('/trending/tv/week').then(function(r){var l=r.filter(function(x){return x.poster_path}).slice(0,14).map(conv);if(l.length)fill('r-tv',l)}).catch(function(){});
+api('/discover/movie','&with_original_language=hi&sort_by=popularity.desc&region=IN').then(function(r){var l=r.filter(function(x){return x.poster_path}).slice(0,16).map(conv);if(l.length)fill('r-in',l)}).catch(function(){});
+api('/movie/top_rated').then(function(r){var l=r.filter(function(x){return x.poster_path}).slice(0,16).map(conv);if(l.length)fill('r-aw',l)}).catch(function(){});
+api('/movie/now_playing','&region=IN').then(function(r){var l=r.filter(function(x){return x.poster_path}).slice(0,14).map(conv);if(l.length){fill('r-cin',l);$('cin').classList.add('on')}}).catch(function(){});
+api('/movie/upcoming','&region=IN').then(function(r){var now=Date.now(),l=r.filter(function(x){return x.poster_path&&x.release_date&&new Date(x.release_date)>now}).sort(function(a,b){return a.release_date<b.release_date?-1:1}).slice(0,14).map(conv);if(!l.length)return;fill('r-soon',l);$('soon').classList.add('on');var t=new Date(l[0].date+'T00:00:00').getTime();$('soonT').textContent=l[0][0]+' \u00b7 '+l[0].date;
+function tick(){var d=Math.max(0,t-Date.now()),v=[[Math.floor(d/864e5),'days'],[Math.floor(d/36e5)%24,'hours'],[Math.floor(d/6e4)%60,'minutes'],[Math.floor(d/1e3)%60,'seconds']];$('cd2').innerHTML=v.map(function(x){return '<div><b>'+('0'+x[0]).slice(-2)+'</b><small>'+x[1]+'</small></div>'}).join('')}tick();setInterval(tick,1000)}).catch(function(){})}
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io2.unobserve(e.target);var c=e.target,bx=c.querySelector('.pf');if(c._it&&bx&&!bx.querySelector('.ph'))poster(c._it,bx)})},{rootMargin:'300px'});
+var bd=window.draw;window.draw=function(){bd();var cs=document.querySelectorAll('#grid .pc'),its=window.items||[];if(cs.length!=its.length)return;[].forEach.call(cs,function(c,i){c._it=its[i];io2.observe(c)})};
+window.draw();
+build();thumbs();spin();live();
+})();
+</script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var s='';for(var i=1;i<=16;i++)s+='.rc:nth-child('+i+'),.tl:nth-child('+i+'),.mood button:nth-child('+i+'),.th button:nth-child('+i+'){--s:'+Math.min(i-1,10)+'}';
+var st=document.createElement('style');st.textContent=s;document.head.appendChild(st);
+var h1=document.querySelector('header h1');if(h1){h1.innerHTML=h1.textContent.split(' ').map(function(w,i){return '<span class="w" style="--w:'+i+'">'+w+'</span>'}).join(' ')}
+var bar=document.createElement('div');bar.id='sp-bar';document.body.appendChild(bar);
+var nav=document.querySelector('.rn'),hd=document.querySelector('header'),ob=document.getElementById('ob'),tk=false;
+function f(){tk=false;var y=scrollY,m=document.documentElement.scrollHeight-innerHeight;
+bar.style.transform='scaleX('+(m>0?y/m:0)+')';nav&&nav.classList.toggle('sm',y>40);
+if(!rm){if(hd){hd.style.transform='translateY('+(y*.22)+'px)';hd.style.opacity=Math.max(0,1-y/520)}if(ob)ob.style.transform='translateY('+(y*.1)+'px)'}}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});f();
+})();
+</script>
+</body>
+</html>
